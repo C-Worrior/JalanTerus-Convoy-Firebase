@@ -880,4 +880,75 @@ class FakeRoomBackend(
             }
         }
     }
+
+    /**
+     * LOC-01: Simulates direct RTDB write to `rooms/{roomId}/locations/{targetUid}` guarded by Security Rules.
+     * Enforces: connected, signed in, owner-only (`targetUid == currentUid`), Active room & participation,
+     * valid numeric ranges, `mock == false`, server timestamp `ts == now` (ADR-03), latest-only overwrite.
+     */
+    fun publishLocationFix(
+        roomId: String,
+        targetUid: Uid,
+        position: LatLng,
+        headingDeg: Float?,
+        accuracyM: Float,
+        isMock: Boolean = false,
+    ): CommandResult<LocationFix> {
+        return synchronized(lock) {
+            if (_offline.value) {
+                return@synchronized CommandResult.Rejected(
+                    reason = "PROVIDER_UNAVAILABLE",
+                    message = "Offline: location sharing is paused until reconnected.",
+                )
+            }
+            val uid = _currentUid.value ?: return@synchronized authRequired()
+            if (targetUid != uid) {
+                return@synchronized CommandResult.Rejected(
+                    reason = "PERMISSION_DENIED",
+                    message = "You can only publish your own location.",
+                )
+            }
+            val snap = liveState.value
+            val room = snap.rooms[roomId] ?: return@synchronized roomNotFound()
+            if (room.meta.status != RoomStatus.ACTIVE) {
+                return@synchronized CommandResult.Rejected("ROOM_ENDED", "This room has ended.")
+            }
+            if (room.participants[uid]?.participation != Participation.ACTIVE) {
+                return@synchronized CommandResult.Rejected(
+                    reason = "NOT_ACTIVE_MEMBER",
+                    message = "Only active room members can share locations.",
+                )
+            }
+            if (isMock) {
+                return@synchronized CommandResult.Rejected(
+                    reason = "LOCATION_MOCK",
+                    message = "Mock locations are not shared.",
+                )
+            }
+            val validHeading = headingDeg == null || (headingDeg.isFinite() && headingDeg in 0f..360f)
+            val validPosition = position.lat.isFinite() &&
+                    position.lng.isFinite() &&
+                    position.lat in -90.0..90.0 &&
+                    position.lng in -180.0..180.0
+            val validAccuracy = accuracyM.isFinite() && accuracyM >= 0f
+            if (!validPosition || !validAccuracy || !validHeading) {
+                return@synchronized CommandResult.Rejected(
+                    reason = "INVALID_FIX",
+                    message = "Location coordinates, heading, or accuracy are out of range.",
+                )
+            }
+
+            // ADR-03: stamp with authoritative server time (FakeClock locally), overwrite latest only.
+            val storedFix = LocationFix(
+                position = position,
+                headingDeg = headingDeg,
+                accuracyM = accuracyM,
+                tsMs = clock.now(),
+                isMock = false,
+            )
+            val updatedRoom = room.copy(locations = room.locations + (uid to storedFix))
+            commitLocked(snap.copy(rooms = snap.rooms + (roomId to updatedRoom)))
+            CommandResult.Ok(storedFix)
+        }
+    }
 }
