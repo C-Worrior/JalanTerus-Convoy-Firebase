@@ -1,5 +1,14 @@
 # SOS-02 — Priority alert with Seen, I Will Help, Navigate to Member
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Show a simple priority popup to every other active convoy member when the incident becomes active. The popup offers Navigate to SOS and Dismiss. Show sender and current optional category; category changes update the same incident. The sender sees their own controls. No separate SOS screen is required. Existing Seen and I Will Help backend responses may remain, but are not required popup actions.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

@@ -1,0 +1,80 @@
+SOS IMPROVEMENT HANDOFF — 3 December 2026
+
+Scope: local SOS-01 through SOS-10 behavior, based on the supplied revised KHAI
+guide. Both attachments contained identical text. Existing room/navigation
+contracts and theme were preserved. Real providers remain deferred.
+
+Changes
+- The app now delegates to the reusable SosViewModel instead of maintaining a
+  second confirmation/retry/navigation implementation in TripViewModel.
+- Header SOS opens the five-second confirmation immediately. Confirm before
+  expiry sends once. Cancel and timeout display “SOS cancelled — no alert sent.”
+- Sending and Not sent are distinct. Retry is disabled during an in-flight send
+  and retains both the original incident ID and original activation fix.
+- Identity changes and room end/reset abandon prompts and cancel pending demo
+  requests. Delayed fake calls check that their caller/session did not change.
+- Dismissed alerts are stored per simulated identity. SOS state exposes alert
+  priority and marker state for frontend integration; leaving hides live data.
+- Optional Add Emergency Details opens a four-category dialog with Save/Skip.
+  Failed saves keep the dialog and last accepted category. Final records cannot
+  be changed; details never increase notification attempts.
+- SOS screen exposes current-status notification-tap previews, simulated
+  notification counts/denial, request latency/failure and clock controls.
+- Live versus activation-point fallback is labelled with age. Missing locations
+  or rejected responses do not start navigation. Navigator rejection is shown.
+- Reusing someone else's incident ID is rejected. Departed senders must rejoin
+  before ending an incident. Host resolution still requires confirmation.
+- The child SosViewModel is lifecycle-owned by TripViewModel's ViewModelStore.
+
+Verification
+Command: .\gradlew.bat testDebugUnitTest assembleDebug --offline
+Observed: BUILD SUCCESSFUL in 13s; 63 tests, 0 failures.
+  LocalTripRepositoryTest: 22
+  FakeSosBackendTest: 16
+  SosRulesTest: 6
+  SosViewModelTest: 18
+  ExampleUnitTest: 1
+Eight new regressions cover identity changes, delayed send cancellation,
+explicit expiry messages, immutable activation data on retry, per-user
+dismissal, missing-location/ended-incident navigation, incident-ID ownership,
+and rejoin-before-resolution. Existing SOS tests also pass.
+
+APK: app/build/outputs/apk/debug/app-debug.apk (rebuilt for these changes).
+No phone installation or on-device test was performed in this SOS update.
+The earlier device-test failures are not claimed as resolved by this unit run.
+The existing JourneyFlowTest was adjusted for direct header-SOS confirmation;
+it still requires a device run. No Git checkout/push/merge was performed.
+
+Try it
+1. Explore a demo convoy, then tap the header SOS. Wait five seconds: no incident.
+2. Tap Send SOS, confirm promptly: an Active incident appears without details.
+3. Add Emergency Details > Flat Tire > Save. Edit or skip without resolving it.
+4. Enable Slow request or Fail next SOS request to inspect Sending/Not sent.
+   Retry after a failure: one incident and one set of simulated attempts.
+5. Switch identities in More. Respond/dismiss: the incident stays active.
+6. Simulate notification tap after resolution: the current Resolved status opens.
+7. Advance three hours: Active SOS remains. A stale live position falls back
+   to the activation point. Navigating leaves the convoy route unchanged.
+
+Source conflicts and remaining gates
+The supplied guide explicitly labels confirmation-first activation and optional
+post-activation categories Proposed. Current PRD SOS-01 and system-design
+createSOS still describe a type at activation; updateSOSDetails is absent from
+that production contract. This implementation follows the requested local
+revision without claiming the team has approved a production schema migration.
+Existing category-bearing local records are preserved on create retries.
+Legacy RTDB type migration remains to be agreed before Firebase integration.
+U-05 rejoin-first is the guide's Proposed interpretation, now enforced in the
+fake. U-08 categories remain Proposed; Kotlin's enum restricts local values,
+while future network handlers must validate arbitrary strings explicitly.
+U-10 remains TBD: 120 seconds is the existing demo-only freshness threshold.
+U-09 remains no extra resolution push. S4/AT-25 are not validated: no FCM,
+notification permissions/channel, real background delivery or deep link.
+AT-23/24/39 and supporting AT-13/27 have local regression evidence only, not
+Firebase Security Rules or multi-device acceptance evidence.
+
+ANIQ integration
+Consume SosViewModel.uiState (SosUiState), including confirmation,
+pendingCreate, cancellationMessage, detailsPromptIncidentId, alertIncident,
+topAlertPriority, markers and focusedIncidentId. Call the matching actions.
+SharedContracts.kt is unchanged. The app shell uses this same implementation.

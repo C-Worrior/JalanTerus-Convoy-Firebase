@@ -1,5 +1,15 @@
 # KHAI: JalanTerus Development Guide
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting statements about SOS activation and responses elsewhere in this guide. Non-SOS parts of this guide are unchanged. The full revision text is in each `SOS-*.md` file and `Emergency SOS_feature_design.md` under `system design/requirements/Emergency SOS/`.
+
+Revised activation (SOS-01): tap SOS to open a **five-second confirmation popup** — no type picker at activation. Cancel, back, or expiry sends nothing; confirm before expiry sends exactly once with an idempotent client incident ID. Show Sending until backend acceptance; failures retain the same ID for retry. After acceptance, an **optional details popup** offers Flat Tire, Accident, Car / Motorcycle Problem, Need Help. Save updates the same active incident; Skip leaves it active. Details never trigger another notification attempt.
+
+Revised alert (SOS-02): the popup offers **Navigate to SOS and Dismiss**; Seen and I Will Help remain backend responses but are not required popup actions. Revised ending (SOS-05): the sender uses Problem settled in a popup; the host fallback with extra confirmation is unchanged.
+
+The local implementation of this revision is complete and pushed on branch `khai/sos`: local-only backend fake, unit tests recorded 3 December 2026 (63 tests, 0 failures — `docs/SOS-HANDOFF.txt` on that branch). Local simulation only: no FCM, no cross-device delivery, no Firebase Rules; gates S4/AT-25 and open decisions U-05, U-08, U-09, U-10 remain.
+
 | Field | Value |
 | --- | --- |
 | Member | KHAI |

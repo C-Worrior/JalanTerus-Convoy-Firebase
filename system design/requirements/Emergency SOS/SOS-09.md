@@ -1,5 +1,14 @@
 # SOS-09 — Activation location stored; live sender position shown
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Render the active sender location icon red until authorized resolution, even after local popup dismissal. Use fresh live room location, or the immutable activation point when live data is unavailable/stale. Missing coordinates must be labelled unavailable. The present map is illustrative; real geographic rendering and navigation require provider integration. U-10 freshness remains TBD; the local threshold is not a production decision.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

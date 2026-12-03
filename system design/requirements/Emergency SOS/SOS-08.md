@@ -1,5 +1,14 @@
 # SOS-08 — Multiple incidents; one notification attempt each
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Keep incidents independent, including local dismissals and resolution. Send one notification attempt per other active member for each newly accepted incident. Retried creates and details updates do not generate duplicates. Resolving one incident cannot clear another sender marker.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

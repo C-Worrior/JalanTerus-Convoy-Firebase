@@ -1,5 +1,14 @@
 # Emergency SOS — feature design (SOS-01 to SOS-10)
 
+## Owner-approved popup flow — 3 December 2026
+
+This revision takes precedence over historical flow diagrams below. Only SOS requirements change; all other features retain their existing behavior or dummy implementations.
+
+SOS → five-second confirmation popup → auto-cancel unless confirmed → backend acceptance → optional four-category details popup → room-wide active alert. Responders choose Navigate to SOS or Dismiss. Dismissal is local; the sender remains red on the map until Problem settled. A map Directions button opens active incident controls. No dedicated SOS screen is needed.
+
+The existing backend response/host-authority rules remain. Category-free create and sender-only updateSOSDetails are the revised logical contracts, not evidence of deployed functions. Details are optional and do not delay the initial accepted alert. Real multi-device synchronization and FCM remain integration work; the current build is a local simulation. Unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt).
+
+
 Feature-level view of the whole SOS capability: one end-to-end sequence and one architecture diagram covering every SOS requirement. Detailed per-requirement designs are in this folder: [SOS-01](SOS-01.md) · [SOS-02](SOS-02.md) · [SOS-03](SOS-03.md) · [SOS-04](SOS-04.md) · [SOS-05](SOS-05.md) · [SOS-06](SOS-06.md) · [SOS-07](SOS-07.md) · [SOS-08](SOS-08.md) · [SOS-09](SOS-09.md) · [SOS-10](SOS-10.md). Package index: [README](../../README.md).
 
 **Status of this document: proposed target design.** Nothing here proves that code, cloud resources, provider accounts, or tests exist.
