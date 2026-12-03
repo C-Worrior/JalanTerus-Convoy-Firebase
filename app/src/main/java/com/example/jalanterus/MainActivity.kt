@@ -29,6 +29,10 @@ import com.example.jalanterus.feature.solo.SoloNavScreen
 import com.example.jalanterus.feature.solo.SoloNavViewModel
 import com.example.jalanterus.feature.voice.VoiceDemoScreen
 import com.example.jalanterus.ui.theme.JalanTerusTheme
+import com.example.jalanterus.data.location.FakeLocationSource
+import com.example.jalanterus.data.room.FakeRoomBackend
+import com.example.jalanterus.feature.room.RoomDemoScreen
+import com.example.jalanterus.feature.room.RoomViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,6 +63,13 @@ class MainActivity : ComponentActivity() {
                             SosDemoScreen(vm, StandInRoomControls(room, clock, backend, vm))
                         }
                         composable("access") { AccessDemoScreen() }
+                        composable("rooms") { // AH SENG draft demo (guide 5.4: one route line)
+                            val clock = remember { FakeClock(startMs = 1_700_000_000_000L) }
+                            val roomBackend = remember { FakeRoomBackend(clock) }
+                            val locationSource = remember { FakeLocationSource(roomBackend, clock) }
+                            val vm = viewModel { RoomViewModel(roomBackend, roomBackend) }
+                            RoomDemoScreen(vm, roomBackend, locationSource, clock)
+                        }
                     }
                 }
             }
