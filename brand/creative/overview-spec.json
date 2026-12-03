@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Route Pointer",
+    "recommended": true,
+    "tile": "brand/creative/route-pointer/route-pointer-tile-v2.svg",
+    "symbol": "brand/creative/route-pointer/route-pointer-symbol-v2.svg",
+    "line1": "A winding road opens through",
+    "line2": "one confident forward pointer.",
+    "palette": "Lagoon teal / white",
+    "risk": "At 16px, the road becomes a simpler split."
+  },
+  {
+    "name": "Shared Bearing",
+    "tile": "brand/creative/shared-bearing/shared-bearing-tile-v3.svg",
+    "symbol": "brand/creative/shared-bearing/shared-bearing-symbol-v3.svg",
+    "line1": "Two paths converge into",
+    "line2": "one forward-leaning pointer.",
+    "palette": "Cobalt to indigo / white",
+    "risk": "The lane gap softens at the smallest size."
+  },
+  {
+    "name": "J Bearing",
+    "tile": "brand/creative/j-bearing/j-bearing-tile-v2.svg",
+    "symbol": "brand/creative/j-bearing/j-bearing-symbol-v2.svg",
+    "line1": "An open navigation arrow continues",
+    "line2": "into a subtle J-shaped route.",
+    "palette": "Violet / white",
+    "risk": "The J bend is secondary to the pointer."
+  }
+]

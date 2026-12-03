@@ -1,0 +1,64 @@
+jalanTerus / MINIMAL ABSTRACT NAVIGATION LOGOS
+3 December 2026
+
+OPEN FIRST
+jalanTerus-abstract-arrow-concepts.png
+jalanTerus-abstract-arrow-concepts.svg
+
+CURRENT BRIEF
+Exact current name styling: jalanTerus.
+The user wants a minimalist abstract logo and explicitly retains the original
+north-pointing navigation arrow as the core idea. Keep the reference's navigation
+cue, simplify into clean geometry, and avoid the earlier route cutouts and J hooks.
+This round uses flat colour and straight geometric cuts.
+
+A / OPEN BEARING / RECOMMENDED
+abstract/a-open-bearing-symbol-v2.svg
+abstract/a-open-bearing-tile-v2.svg
+An angular navigation outline with one deliberate opening on the lower left.
+Closest fit to the supplied reference. Meaning: a clear heading with room to join.
+Royal blue #2855D9. Risk: at16px it becomes a simpler arrow/A shape.
+
+B / SHARED HEADING
+abstract/b-shared-heading-symbol-v2.svg
+abstract/b-shared-heading-tile-v2.svg
+Two flat triangular planes meet at one forward-leaning tip.
+Meaning: separate journeys moving in one shared direction.
+Deep teal #087A68 and muted teal #40977F. Possible secondary paper-plane reading.
+
+C / WAYMARK
+abstract/c-waymark-symbol-v2.svg
+abstract/c-waymark-tile-v2.svg
+A navigation arrow is cut from a compact frame with two chamfered corners.
+Meaning: direction held within one shared space.
+Terracotta #C75632. The frame's six sides avoid an octagonal stop-sign silhouette.
+Risk: its framed-arrow treatment is more badge-like than A or B.
+
+STATUS AND REVIEW
+These are unapproved concepts. No full kit or UI has been produced.
+Two saved arrow iterations were rendered and inspected at large and small sizes.
+abstract/visual-checks-v2.png covers 16/24/32/64px, mirror, rotation, reverse colour.
+abstract/svg-audit.txt records structural checks. All current symbols use vector
+fills, with no text, raster, filter, mask or stroke dependency.
+The sheet wordmark is local Segoe UI Bold converted to vector outlines, spelling
+jalanTerus. Typography remains exploratory until the direction is approved.
+
+NEXT
+Choose or revise a concept before producing the full logo kit: refined colour,
+reversed and one-colour artwork, horizontal/stacked lockups, small-size drawing,
+app/favicon exports and a usage guide. Figma begins only after "Proceed UI";
+show UI concept images for approval first. Preserve the ten functional groups:
+Navigation; Convoy room entry and membership; Live locations; Proposals and voting;
+Co-Pilot; AI destination assistant; Spotify playlist and music; Walkie-Talkie and
+mute controls; Emergency SOS; Non-voice interaction.
+
+FILES
+abstract/build_abstract.py rebuilds current SVGs and review sheets.
+render_navigation.cjs rasterizes SVGs with the bundled image library.
+Superseded creative artwork was removed; previous support sources are retained.
+
+CONTEXT
+JalanTerus-PRD.md, Stack.md and system design files describe the product. The user's
+messages define this design task. Coordinated travel, shared decisions and clear
+navigation are the central product ideas. No trademark clearance is claimed;
+a professional trademark/reverse-image review is recommended before launch.

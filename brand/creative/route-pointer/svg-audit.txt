@@ -1,0 +1,14 @@
+
+=== route-pointer-symbol-v1.svg  (399 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #ffffff · gradients 0 · anchors 12
+margins L57.1 R57.1 T42.0 B47.5 · bbox fill 0.36
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== route-pointer-symbol-v2.svg  (414 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #ffffff · gradients 0 · anchors 13
+margins L57.1 R57.1 T41.5 B47.5 · bbox fill 0.361
+✔ no issues found
+production-readiness score: 100/100 (heuristic)

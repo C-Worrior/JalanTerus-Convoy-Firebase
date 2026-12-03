@@ -1,0 +1,21 @@
+JalanTerus — Route Pointer concept
+
+Idea: a continuous road curves through a forward navigation pointer.
+The shape uses a single filled contour, with an open negative-space channel.
+It keeps the app-tile language of the supplied image while changing the mark's
+structure, silhouette, proportions, and colour.
+
+Palette: lagoon #078794 to deep blue-teal #074D68, with white foreground.
+Construction: a north-facing pointer with two lower wings; a curved central
+route begins at the lower notch and ends beneath the apex. V2 softens the apex
+to match the lower corner rounding, without softening the overall direction.
+No text, stroke, raster, filter or mask exists in the symbol SVG.
+
+Current: route-pointer-symbol-v2.svg; route-pointer-tile-v2.svg and .png.
+V1 has the same route construction with a sharp tip; kept as a meaningful iteration.
+Symbol audits: v1 100/100, v2 100/100; no issues found (heuristic audit).
+Tile gradient is deliberate, following the reference's app-icon language.
+No trademark clearance claimed. This is concept work, not a final logo kit or UI.
+
+Risk: the negative S-shaped route becomes a simpler split at 16px. The arrow
+silhouette remains clear; the full route character is best at 24–32px or larger.

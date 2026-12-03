@@ -1,0 +1,23 @@
+J-BEARING / CONCEPT
+
+The outer line is a forward navigation pointer; the same continuous path finishes
+in a small J-shaped bend, linking the road/route to JalanTerus without letters in
+the tile. The open lower-left corner distinguishes it from the supplied closed
+outline pointer. Violet #7958EE to #4334B7 supports a calm, visible app identity;
+foreground is white.
+
+Current: j-bearing-tile-v2.svg and j-bearing-tile-v2.png.
+Symbol only: j-bearing-symbol-v2.svg, white on transparent, 256-unit viewBox.
+Version 1 is preserved as the meaningful first iteration.
+
+Version 2 opens the lower-left gap, gives the J bend more space, strengthens the
+outline from 16 to 18 units, and expands the stroke into filled vector outlines.
+No live text, strokes, masks, filters or raster inside the final symbol.
+Symbol audit 100/100 heuristic, no issues; coloured tile audit 91/100 with the
+expected gradient note. Both versions were rendered and inspected, including
+64/32/24/16px sizes. The navigation silhouette survives at 24–32px; the J becomes
+subtle at 16px and should not be claimed to read as a letter there.
+
+Risk: the curved return could look like a smile or a U at first; treat the J as
+a secondary discovery, and let the navigation arrow carry immediate recognition.
+No trademark clearance is claimed. Concept stage only, no full kit or UI.

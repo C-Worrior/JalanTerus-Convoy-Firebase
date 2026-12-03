@@ -1,0 +1,3 @@
+CURRENT: jalanTerus / minimal abstract navigation arrow concepts.
+Open jalanTerus-abstract-arrow-concepts.png. A: Open Bearing (recommended).
+B: Shared Heading. C: Waymark. See READ-ME.txt for source files and review notes.

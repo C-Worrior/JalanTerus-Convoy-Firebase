@@ -1,0 +1,31 @@
+Prompt ( don't use yet ):
+
+Copyable instruction for an AI coding assistant
+
+```text
+Read JalanTerus-PRD.md and Stack.md before implementing.
+Inspect the actual repository and follow its applicable instructions.
+
+Use the PRD as the product-behaviour reference and Stack.md as the
+recommended technical baseline. Preserve the owner's latest decisions.
+
+Build native Android with Kotlin and Compose. Use Firebase Authentication,
+Realtime Database, Security Rules, TypeScript Cloud Functions, Cloud Tasks,
+FCM, Google Navigation/Places/Routes, and the validated ILMU and Spotify
+integrations. Walkie-Talkie through LiveKit remains optional after core work.
+
+Do not assume the suggested folders, functions, or data paths already exist.
+Keep the implementation small and adapt to the current project.
+
+Keep privileged decisions and secrets on the backend. Preserve fixed voter
+lists, most-votes-wins results, finite deadlines, restricted host fallback,
+separate Co-Pilot authorization, driver-tap approval, persistent SOS state,
+and button/text alternatives.
+
+Validate exact convoy-route navigation, shared AI speech, and cross-phone
+Spotify listening through real provider behaviour before claiming them done.
+Label mocks and unsupported cases. Do not silently replace confirmed scope.
+
+Implement in small milestones and verify the corresponding PRD acceptance
+scenarios. Report what changed, what passed, and what remains unresolved.
+```

@@ -1,0 +1,21 @@
+
+=== a-open-bearing-symbol-v2.svg  (321 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #2855d9 · gradients 0 · anchors 12
+margins L50.0 R50.0 T34.0 B45.0 · bbox fill 0.421
+· INFO [off-centre-y] Vertical margins differ (top 34.0, bottom 45.0). Remember the optical centre sits slightly above the geometric centre.
+production-readiness score: 99/100 (heuristic)
+
+=== b-shared-heading-symbol-v2.svg  (304 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #087a68 #40977f · gradients 0 · anchors 8
+margins L52.0 R52.0 T40.0 B49.7 · bbox fill 0.386
+· INFO [off-centre-y] Vertical margins differ (top 40.0, bottom 49.7). Remember the optical centre sits slightly above the geometric centre.
+production-readiness score: 99/100 (heuristic)
+
+=== c-waymark-symbol-v2.svg  (295 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #c75632 · gradients 0 · anchors 12
+margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
