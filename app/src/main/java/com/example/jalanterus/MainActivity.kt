@@ -12,6 +12,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.jalanterus.feature.access.AccessDemoScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapViewModel
 import com.example.jalanterus.feature.demo.DemoLauncherScreen
@@ -42,6 +43,7 @@ class MainActivity : ComponentActivity() {
                             ConvoyMapScreen(vm, app.navigator, app.demoRoom)
                         }
                         composable("voice") { VoiceDemoScreen() } // DANISH draft demo
+                        composable("access") { AccessDemoScreen() }
                     }
                 }
             }
