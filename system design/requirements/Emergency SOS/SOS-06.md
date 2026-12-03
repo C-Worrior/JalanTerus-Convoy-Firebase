@@ -1,5 +1,14 @@
 # SOS-06 — Final status reaches the room; no automatic ending
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Distribute final status to every room member. When an incident is settled, remove its popup and red marker state and restore normal map styling. Other active incidents stay red. Dismissal, navigation, elapsed time and disconnection never resolve an incident. The five-second timeout applies only to the unsent confirmation prompt.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

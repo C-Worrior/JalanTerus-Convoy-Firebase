@@ -1,5 +1,14 @@
 # SOS-03 — Navigation to the sender only on request; responses do not resolve
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Navigate to SOS starts personal navigation to the fresh sender location, falling back to the activation location. Never modify the convoy route. If no location is available or navigation fails, show the error and retain the popup. Successful navigation hides only the local popup and keeps the SOS active. Provide a Directions button on the convoy map; when SOS is active it opens the incident popup for selecting a target.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

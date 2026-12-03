@@ -1,5 +1,14 @@
 # SOS-01 — Activate an SOS
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Tap SOS to open a popup over the current map. Show a five-second confirmation countdown. Cancel, back, or expiry sends nothing; confirmation at or after the deadline is rejected. Confirm before expiry sends exactly once, using an idempotent client incident ID. Show Sending until backend acceptance; failures retain the same ID for retry. After acceptance automatically open optional details: Flat Tire, Accident, Car / Motorcycle Problem, Need Help. Save details on the same active incident; Skip leaves it active. Details updates never trigger another notification attempt. The backend validates active membership and derives sender identity from authentication. Only the active sender may update details; serialize detail updates with resolution.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

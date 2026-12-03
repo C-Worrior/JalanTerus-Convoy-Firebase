@@ -1,5 +1,14 @@
 # SOS-05 — Only the sender, or the host with confirmation, can end an SOS
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+The sender uses Problem settled in a popup to resolve the incident. The backend enforces sender authority. Preserve the existing emergency host fallback with an extra explicit confirmation; other members cannot resolve. Perform an atomic active-to-final transition. Keep the existing rejoin-first interpretation of U-05 pending team resolution.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source

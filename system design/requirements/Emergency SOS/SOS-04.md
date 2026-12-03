@@ -1,5 +1,14 @@
 # SOS-04 — Dismissing the alert keeps the incident visible
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Dismiss removes only that member/device popup. Never write dismissal as a shared resolution. Keep the sender marker red and the incident accessible from the active-SOS banner or map Directions button. Other members retain their alerts. Derive red markers from active incident state, independently of locally dismissed incident IDs.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source
@@ -16,7 +25,7 @@ Back to [README](../../README.md) · [Traceability](../../10-requirement-traceab
 
 - **User need:** members can return to driving without losing awareness of the emergency.
 - **Actors:** member app.
-- **Trigger:** member dismisses the full-screen alert.
+- **Trigger:** member dismisses the SOS popup.
 - **Preconditions:** incident Active.
 - **Postconditions:** alert hidden on that device only; map marker and active SOS banner remain.
 - **Out of scope:** resolving the incident.
@@ -38,7 +47,7 @@ sequenceDiagram
     participant DB as RTDB
     participant OA as Other member app
     DB-->>MA: incident active
-    MA-->>M: full-screen SOS alert
+    MA-->>M: SOS popup
     M->>MA: Dismiss
     MA->>MA: add incidentId to local dismissed set
     MA-->>M: map marker and SOS banner remain

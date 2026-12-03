@@ -1,5 +1,14 @@
 # SOS-07 — Background notifications that open the incident
 
+## Owner-approved SOS revision — 3 December 2026
+
+**Confirmed for this requested SOS scope.** This section supersedes conflicting historical PRD quotations and diagrams below. Shared PRD and non-SOS documents are unchanged.
+
+Foreground alerts use the shared room incident listener and open a popup over the current screen. A notification tap loads current incident status and never revives a resolved incident. Background FCM delivery remains subject to S4; one notification attempt is not proof of delivery. The current local implementation has no Firebase synchronization or FCM and only simulates room recipients.
+
+Implementation evidence: local simulation only; unit tests recorded 3 December 2026 (63 tests, 0 failures, gradle testDebugUnitTest — see docs/SOS-HANDOFF.txt). Cross-device delivery is not implemented or validated.
+
+
 Back to [README](../../README.md) · [Traceability](../../10-requirement-traceability.md) · [Architecture](../../02-system-architecture.md)
 
 ## Requirement identity and source
