@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jalanTerus — Proposed UI style guide</title>
+  <style>
+    :root {
+      --primary:#087A68; --on-primary:#FFFFFF; --mint-accent:#A9E5D5;
+      --ink:#142E2B; --secondary:#58706A; --canvas:#F5F8F6; --card:#FFFFFF;
+      --outline:#DCE7E1; --pale-teal:#EAF5F0; --danger:#B9363E;
+      --pale-danger:#FBECEF; --warning:#8B5A14; --pale-warning:#FFF4DA;
+      --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+      --space-5:20px; --space-6:24px; --space-8:32px;
+      --radius-card:20px; --radius-small:12px; --radius-button:16px;
+      --target:48px; --driver-target:56px;
+    }
+    * { box-sizing:border-box; }
+    html { color-scheme:light; scroll-behavior:auto; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif; }
+    main { max-width:1200px; margin:auto; padding:48px 32px 72px; }
+    h1,h2,h3,h4,p,ul,ol,figure { margin-top:0; }
+    h1 { font-size:32px; line-height:1.2; letter-spacing:-.6px; margin-bottom:12px; }
+    h2 { font-size:28px; line-height:1.25; margin-bottom:20px; letter-spacing:-.4px; }
+    h3 { font-size:20px; line-height:1.35; margin-bottom:12px; }
+    h4 { font-size:18px; margin-bottom:8px; }
+    p { margin-bottom:16px; }
+    li { margin-bottom:8px; }
+    a { color:var(--primary); text-underline-offset:3px; }
+    code { color:var(--ink); font:14px/1.5 Consolas,monospace; overflow-wrap:anywhere; }
+    .muted { color:var(--secondary); }
+    .small { font-size:14px; }
+    .eyebrow { font-size:14px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--primary); margin-bottom:12px; }
+    .masthead { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-bottom:32px; }
+    .brand-icon { width:80px; height:80px; flex:none; }
+    .brand-title { flex:1; min-width:220px; }
+    .brand-title p { margin-bottom:0; }
+    .status { padding:8px 12px; border-radius:12px; color:var(--warning); background:var(--pale-warning); font-size:14px; font-weight:600; }
+    .intro { padding:32px; background:var(--card); border:1px solid var(--outline); border-radius:var(--radius-card); margin-bottom:24px; }
+    .intro p:last-child { margin-bottom:0; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 40px; }
+    nav a { display:inline-flex; align-items:center; min-height:48px; padding:10px 16px; border:1px solid var(--outline); background:var(--card); border-radius:12px; font-weight:600; text-decoration:none; }
+    section { margin-bottom:48px; scroll-margin-top:24px; }
+    .section-number { font-size:14px; color:var(--secondary); display:block; letter-spacing:1px; margin-bottom:8px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .card { padding:24px; border:1px solid var(--outline); border-radius:var(--radius-card); background:var(--card); min-width:0; }
+    .card p:last-child,.card ul:last-child { margin-bottom:0; }
+    .callout { padding:20px 24px; border-radius:var(--radius-small); background:var(--pale-teal); margin:20px 0; }
+    .callout p:last-child { margin-bottom:0; }
+    .swatches { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .swatch { border:1px solid var(--outline); border-radius:var(--radius-small); overflow:hidden; background:var(--card); }
+    .swatch-colour { height:72px; border-bottom:1px solid var(--outline); }
+    .swatch-label { padding:12px; }
+    .swatch-label strong { display:block; font-size:16px; }
+    .swatch-label span { display:block; font-size:14px; color:var(--secondary); margin-top:4px; }
+    .table-wrap { overflow-x:auto; margin:20px 0; border:1px solid var(--outline); border-radius:var(--radius-small); background:var(--card); }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th,td { padding:12px 16px; vertical-align:top; border-bottom:1px solid var(--outline); }
+    th { background:var(--pale-teal); font-size:14px; font-weight:700; }
+    tr:last-child td { border-bottom:0; }
+    td:first-child { font-weight:600; }
+    .type-sample { line-height:1.25; font-weight:600; display:block; margin-bottom:6px; }
+    .space-row { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; }
+    .space-item { min-width:60px; }
+    .space-bar { background:var(--primary); border-radius:4px; height:16px; margin-bottom:8px; }
+    .radius-row { display:flex; flex-wrap:wrap; gap:16px; }
+    .radius-sample { display:flex; align-items:center; justify-content:center; background:var(--pale-teal); border:1px solid var(--primary); min-width:108px; min-height:72px; padding:12px; font-size:14px; }
+    .example { margin-top:16px; display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    button { font:600 16px/1.35 "Segoe UI",Roboto,Arial,sans-serif; cursor:default; min-height:var(--target); padding:12px 20px; border:2px solid transparent; border-radius:var(--radius-button); background:var(--primary); color:var(--on-primary); max-width:100%; overflow-wrap:anywhere; }
+    button.secondary { color:var(--primary); border-color:var(--primary); background:var(--card); }
+    button.danger { color:var(--on-primary); background:var(--danger); }
+    button:disabled { color:var(--secondary); background:var(--outline); border-color:var(--outline); }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--primary); outline-offset:4px; }
+    .button-icon { display:inline-flex; align-items:center; gap:10px; }
+    .button-icon svg { width:20px; height:20px; flex:none; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:12px; font-size:14px; line-height:1.4; font-weight:600; background:var(--pale-teal); color:var(--primary); }
+    .badge.warning { background:var(--pale-warning); color:var(--warning); }
+    .badge.danger { background:var(--pale-danger); color:var(--danger); }
+    .badge.neutral { background:var(--canvas); color:var(--secondary); border:1px solid var(--outline); }
+    .feedback { padding:16px; border-radius:var(--radius-small); margin-top:12px; display:flex; gap:12px; align-items:flex-start; }
+    .feedback strong { display:block; margin-bottom:4px; }
+    .feedback p { margin-bottom:0; font-size:14px; }
+    .feedback-symbol { font-weight:700; width:24px; flex:none; text-align:center; }
+    .feedback.wait { background:var(--pale-warning); color:var(--warning); }
+    .feedback.error { background:var(--pale-danger); color:var(--danger); }
+    .feedback.info { background:var(--pale-teal); color:var(--ink); }
+    .sample-label { font-size:14px; font-weight:600; display:block; margin-bottom:8px; }
+    .field { padding:12px 16px; min-height:48px; border:1px solid var(--secondary); border-radius:12px; background:var(--card); color:var(--secondary); }
+    .field + .small { margin-top:8px; }
+    .driver-dark { background:var(--ink); color:var(--on-primary); border-color:var(--ink); }
+    .driver-dark .muted { color:var(--on-primary); }
+    .driver-dark button { background:var(--mint-accent); color:var(--ink); }
+    .driver-dark button.secondary { border-color:var(--on-primary); background:var(--ink); color:var(--on-primary); }
+    .driver-dark button:focus-visible { outline-color:var(--on-primary); }
+    .driver-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .driver-actions button { min-height:var(--driver-target); font-size:18px; padding:14px 16px; }
+    .driver-status { display:inline-block; font-size:14px; padding:6px 10px; border:1px solid currentColor; border-radius:12px; margin-bottom:16px; }
+    .rule-group { margin-top:20px; }
+    .rule-group h3 { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:baseline; }
+    .req { color:var(--secondary); font-size:14px; font-weight:400; }
+    .checklist { padding-left:24px; }
+    .checklist li::marker { color:var(--primary); font-weight:700; }
+    .sources { padding:24px; border-top:2px solid var(--primary); background:var(--card); border-radius:0 0 20px 20px; }
+    footer { font-size:14px; color:var(--secondary); margin-top:32px; }
+    .no-break { break-inside:avoid; }
+    @media (max-width:850px) { .swatches { grid-template-columns:repeat(3,minmax(0,1fr)); } main { padding:32px 24px 56px; } }
+    @media (max-width:620px) { .grid,.swatches { grid-template-columns:1fr; } main { padding:24px 16px 40px; } .intro,.card { padding:20px; } h1 { font-size:28px; } h2 { font-size:24px; } .driver-actions { grid-template-columns:1fr; } th,td { padding:10px 12px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+    @page { size:A4; margin:16mm; }
+    @media print {
+      :root { color-scheme:light; }
+      body { background:white; font-size:10.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      main { max-width:none; margin:0; padding:0; }
+      nav { display:none; }
+      h1 { font-size:24pt; } h2 { font-size:20pt; } h3 { font-size:14pt; }
+      .small,.eyebrow,.status,code,.badge,.sample-label,.req,footer,th { font-size:9pt; }
+      .intro,.card { padding:16px; } section { margin-bottom:24px; }
+      .print-page { break-before:page; }
+      .swatches { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+      .swatch-colour { height:42px; } .swatch-label { padding:8px; }
+      .swatch-label strong { font-size:10pt; } .swatch-label span { font-size:9pt; }
+      .table-wrap { overflow:visible; } th,td { padding:8px 10px; }
+      .grid { gap:14px; } .card,.swatch,.feedback,figure,.rule-group { break-inside:avoid; }
+      button { font-size:10pt; } .driver-actions button { font-size:11pt; }
+      a { color:var(--primary); text-decoration:none; }
+      .sources { padding:16px; } footer { margin-top:20px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="jalanTerus Shared Heading logo"><title>jalanTerus Shared Heading logo</title><rect width="256" height="256" rx="58" fill="#087A68"/><path fill="#FFFFFF" d="M148 40 L52 206.28 L128 162.40 Z"/><path fill="#A9E5D5" d="M148 40 L128 162.40 L204 206.28 Z"/></svg>
+    <div class="brand-title"><div class="eyebrow">UI concept · Style guide</div><h1>jalanTerus</h1><p class="muted">Shared direction. Clear decisions. Calm navigation.</p></div>
+    <span class="status">Proposed · For concept approval</span>
+  </header>
+
+  <div class="intro">
+    <h2>A clear way forward, together</h2>
+    <p>This proposed design system extends the chosen <strong>Option B — Shared Heading</strong> mark: two folded planes meeting at one navigation tip. Teal anchors navigation and shared actions; restrained mint supports the brand. Content and permissions carry the meaning.</p>
+    <p class="muted">The product baseline remains native Android with Kotlin, Jetpack Compose and Material 3. The screens and component samples are static concepts, not implemented interactions. All tokens, dimensions and layouts below are subject to concept approval.</p>
+  </div>
+
+  <nav aria-label="Style guide sections"><a href="#foundations">01 Foundations</a><a href="#type-layout">02 Type &amp; layout</a><a href="#components">03 Components</a><a href="#surfaces">04 Driver surfaces</a><a href="#product-rules">05 Product rules</a><a href="#accessibility">06 Accessibility</a><a href="#sources">07 Sources &amp; limits</a></nav>
+
+  <section id="foundations">
+    <span class="section-number">01 / FOUNDATIONS</span><h2>Colour with a specific job</h2>
+    <p>Use the primary teal for a screen’s main action and current navigation state. Reserve danger red for SOS and destructive consequences; use amber for waiting and attention. Each state also needs words and an icon or other shape cue.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-colour" style="background:#087A68"></div><div class="swatch-label"><strong>Primary</strong><code>#087A68</code><span>Main actions, selected state</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#FFFFFF"></div><div class="swatch-label"><strong>On primary</strong><code>#FFFFFF</code><span>Text and icons on primary</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#A9E5D5"></div><div class="swatch-label"><strong>Mint accent</strong><code>#A9E5D5</code><span>Decorative fill; never small text</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#142E2B"></div><div class="swatch-label"><strong>Ink</strong><code>#142E2B</code><span>Primary text, dark driver surface</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#58706A"></div><div class="swatch-label"><strong>Secondary</strong><code>#58706A</code><span>Supporting text, field boundaries</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#F5F8F6"></div><div class="swatch-label"><strong>Canvas</strong><code>#F5F8F6</code><span>Light app background</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#FFFFFF"></div><div class="swatch-label"><strong>Card</strong><code>#FFFFFF</code><span>Content and controls</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#DCE7E1"></div><div class="swatch-label"><strong>Outline</strong><code>#DCE7E1</code><span>Decorative card separation</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#EAF5F0"></div><div class="swatch-label"><strong>Pale teal</strong><code>#EAF5F0</code><span>Information and selected surfaces</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#B9363E"></div><div class="swatch-label"><strong>Danger</strong><code>#B9363E</code><span>SOS, errors, destructive actions</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#FBECEF"></div><div class="swatch-label"><strong>Pale danger</strong><code>#FBECEF</code><span>Readable alert surface</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#8B5A14"></div><div class="swatch-label"><strong>Warning</strong><code>#8B5A14</code><span>Attention and waiting text</span></div></div>
+      <div class="swatch"><div class="swatch-colour" style="background:#FFF4DA"></div><div class="swatch-label"><strong>Pale warning</strong><code>#FFF4DA</code><span>Waiting and attention surface</span></div></div>
+    </div>
+    <div class="callout"><strong>Keep the chosen mark intact.</strong><p>Use the selected folded-pointer geometry and its two planes. The app tile uses primary teal, a white leading plane and a mint second plane. Keep clear space around it, use the vector source, and do not stretch, rotate, redraw or add feature symbols.</p></div>
+    <h3>Measured colour pairs</h3>
+    <p class="small muted">Ratios below were calculated from the supplied sRGB values. They verify these pairs only; they do not certify a complete screen or the product’s accessibility.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Pair</th><th scope="col">Contrast</th><th scope="col">Use</th></tr></thead><tbody>
+      <tr><td>White / primary teal</td><td>5.26:1</td><td>Main action labels and icons</td></tr>
+      <tr><td>Ink / canvas</td><td>13.49:1</td><td>Default reading text</td></tr>
+      <tr><td>Secondary / white</td><td>5.33:1</td><td>Supporting text</td></tr>
+      <tr><td>White / danger</td><td>5.74:1</td><td>SOS and destructive action labels</td></tr>
+      <tr><td>Warning / pale warning</td><td>5.38:1</td><td>Readable waiting state</td></tr>
+      <tr><td>Ink / mint accent</td><td>10.21:1</td><td>Dark-driver primary action fill with ink text</td></tr>
+      <tr><td>White / ink</td><td>14.43:1</td><td>Dark-driver content</td></tr>
+      <tr><td>Mint / white</td><td>1.41:1</td><td>Decoration only; not text or an essential icon</td></tr>
+      <tr><td>Outline / white</td><td>1.27:1</td><td>Decoration only; use a stronger boundary for essential controls</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="type-layout" class="print-page">
+    <span class="section-number">02 / TYPE &amp; LAYOUT</span><h2>Readable first, adaptable by default</h2>
+    <div class="grid">
+      <div class="card"><h3>Typography</h3><p>Use the Android system sans family, normally <strong>Roboto</strong>. This offline guide uses <strong>Segoe UI</strong> as a preview substitute. Preserve the exact display spelling <strong>jalanTerus</strong>.</p><p class="muted">Treat sizes as scalable roles, not fixed text containers. Use native font scaling in implementation, allow text to wrap, and reflow controls instead of clipping or shrinking labels to fit.</p></div>
+      <div class="card"><h3>Layout rhythm</h3><p>Use a <strong>4 / 8 / 12 / 16 / 20 / 24 / 32</strong> spacing scale. Start with 20–24dp screen gutters, 20–24dp card padding and 12–16dp gaps between related controls. Adjust to content and available width.</p><p class="muted">Cards: 20dp radius. Small surfaces: 12dp. Buttons: 16dp. Keep shadows subtle or omit them; hierarchy should remain clear from spacing, colour and typography.</p></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Proposed role</th><th scope="col">Example</th><th scope="col">Usage</th></tr></thead><tbody>
+      <tr><td>32 / strong</td><td><span class="type-sample" style="font-size:32px">Your next journey</span></td><td>Entry and key overview titles</td></tr>
+      <tr><td>28 / strong</td><td><span class="type-sample" style="font-size:28px">Convoy room</span></td><td>Screen title</td></tr>
+      <tr><td>24 / strong</td><td><span class="type-sample" style="font-size:24px">Keep moving together</span></td><td>Important section or route summary</td></tr>
+      <tr><td>20 / strong</td><td><span class="type-sample" style="font-size:20px">Next stop</span></td><td>Card title and key value</td></tr>
+      <tr><td>18 / medium</td><td><span class="type-sample" style="font-size:18px">Approve route change</span></td><td>Driver actions and prominent controls</td></tr>
+      <tr><td>16 / regular or medium</td><td><span style="font-size:16px">The convoy destination will update after approval.</span></td><td>Body, inputs and standard buttons</td></tr>
+      <tr><td>14 / regular or medium</td><td><span style="font-size:14px">Last updated 2 minutes ago</span></td><td>Supporting metadata; never the only critical instruction</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h3>Spacing tokens</h3><div class="space-row"><div class="space-item"><div class="space-bar" style="width:4px"></div>4</div><div class="space-item"><div class="space-bar" style="width:8px"></div>8</div><div class="space-item"><div class="space-bar" style="width:12px"></div>12</div><div class="space-item"><div class="space-bar" style="width:16px"></div>16</div><div class="space-item"><div class="space-bar" style="width:20px"></div>20</div><div class="space-item"><div class="space-bar" style="width:24px"></div>24</div><div class="space-item"><div class="space-bar" style="width:32px"></div>32</div></div></div>
+      <div class="card"><h3>Surface geometry</h3><div class="radius-row"><div class="radius-sample" style="border-radius:20px">Card · 20</div><div class="radius-sample" style="border-radius:12px">Small · 12</div><div class="radius-sample" style="border-radius:16px">Button · 16</div></div></div>
+    </div>
+    <div class="callout"><strong>Touch area is larger than the artwork.</strong><p>All Android interactive targets are at least <strong>48 × 48dp</strong>; driver and host action controls are at least <strong>56dp</strong> high. Use minimum dimensions with padding, not fixed heights that cut off scaled or translated text. Pixels in these static documents illustrate the design; implementation must use platform density-aware units.</p></div>
+  </section>
+
+  <section id="components" class="print-page">
+    <span class="section-number">03 / COMPONENTS</span><h2>Every action names its result</h2>
+    <p class="muted">These static samples demonstrate appearance and labels. They do not execute app actions.</p>
+    <div class="grid">
+      <div class="card"><h3>Primary and secondary actions</h3><p>Use one prominent primary action per task. Label controls with verbs; use outline styling when an alternative should remain visible.</p><div class="example"><button type="button">Start navigation</button><button type="button" class="secondary">View members</button></div></div>
+      <div class="card"><h3>Icons support a label</h3><p>Use a consistent simple icon family. Keep a visible label on driver actions; icon-only compact controls still need a descriptive accessibility name.</p><div class="example"><button type="button" class="secondary button-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Search places</button><button type="button" class="danger">Send SOS</button></div></div>
+      <div class="card"><h3>Explicit states</h3><p>Badges pair a text label with a shape, symbol or boundary. Do not communicate connection, permission or emergency state through colour alone.</p><div class="example"><span class="badge">✓ Host</span><span class="badge warning">! Waiting for host</span><span class="badge danger">! Active SOS</span><span class="badge neutral">○ Offline · 2m ago</span></div><div class="example"><button type="button" disabled>Muted by host</button></div></div>
+      <div class="card"><h3>Text remains available</h3><span class="sample-label">Message the destination assistant</span><div class="field" role="img" aria-label="Example text input: Where would you like to go?">Where would you like to go?</div><p class="small muted">Microphone unavailable? Type or choose a quick reply.</p><div class="example"><button type="button" class="secondary">Food</button><button type="button" class="secondary">Sightseeing</button><button type="button" class="secondary">Other</button></div></div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><h3>Waiting and progress</h3><div class="feedback wait"><span class="feedback-symbol" aria-hidden="true">…</span><div><strong>Waiting for host</strong><p>The vote is tied. The current route remains active.</p></div></div><div class="feedback info"><span class="feedback-symbol" aria-hidden="true">↻</span><div><strong>Applying approved route…</strong><p>The new route is not ready yet. Your current route is still active.</p></div></div></div>
+      <div class="card"><h3>Errors with a next step</h3><div class="feedback error"><span class="feedback-symbol" aria-hidden="true">!</span><div><strong>Route could not update</strong><p>Your previous route is still active. Retry the route calculation.</p></div></div><div class="example"><button type="button">Retry route</button></div><div class="feedback error"><span class="feedback-symbol" aria-hidden="true">!</span><div><strong>SOS not sent — retrying</strong><p>Waiting for a connection. The group has not received your SOS yet.</p></div></div></div>
+    </div>
+    <div class="callout"><strong>Acknowledgement is not completion.</strong><p>Show “Submitting…”, “Closing…” or an equivalent pending label until the authoritative response arrives. Then show the confirmed outcome in plain text, for example <strong>“Approved 3–2; 3 did not vote.”</strong> An accepted tap is not proof that a route applied, music played or an SOS was sent.</p></div>
+  </section>
+
+  <section id="surfaces" class="print-page">
+    <span class="section-number">04 / DRIVER SURFACES</span><h2>Light for planning, focused dark for the journey</h2>
+    <p>Use light surfaces for setup, detailed lists and reading. The proposed dark driver surface keeps active navigation and urgent decisions clear in a compact layout. It is a presentation treatment, not a different permission model or a claim of a finished automatic day/night mode.</p>
+    <div class="grid">
+      <figure class="card"><figcaption class="eyebrow">Light planning surface</figcaption><h3>Route change proposal</h3><span class="badge">Co-Pilot suggestion</span><p style="margin-top:16px">The driver reviews the suggested stop and keeps final control.</p><p class="small muted">Body: ink on white. Secondary text: secondary. Main action: primary with white text.</p><div class="driver-actions"><button type="button">Approve</button><button type="button" class="secondary">Decline</button></div></figure>
+      <figure class="card driver-dark"><figcaption class="small" style="margin-bottom:16px">Dark driver surface</figcaption><span class="driver-status">Driver approval required</span><h3>Add the suggested stop?</h3><p>Only your tap can approve this Co-Pilot change.</p><p class="small">White content on ink. Mint is a button fill with ink text, not small text. Preserve the same large labelled controls.</p><div class="driver-actions"><button type="button">Approve</button><button type="button" class="secondary">Decline</button></div></figure>
+    </div>
+    <ul class="checklist" style="margin-top:20px"><li>Driver and host actions use large, single-tap controls and do not require keyboard entry.</li><li>Keep route guidance, current state and the next action together; avoid stacking multiple competing popups.</li><li>SOS takes priority over ordinary vote, AI and music notices. Dismissing its detail view keeps the active marker and room status.</li><li>Do not hide a feature because the screen narrows or text grows. Reflow, scroll and stack the same controls.</li><li>Set up destinations and room details before the active driver flow; use quick choices and recent places where appropriate. These setup conveniences remain design proposals.</li></ul>
+  </section>
+
+  <section id="product-rules" class="print-page">
+    <span class="section-number">05 / PRODUCT RULES</span><h2>Visual polish must preserve the rules</h2>
+    <p>These constraints shape the concept screens. Role badges describe actual authority; they never grant it. Distinguish proposed UI details from the confirmed behaviour referenced below.</p>
+    <div class="rule-group card"><h3>Navigation and live locations <span class="req">NAV-01…05 · LOC-01…03</span></h3><p>Separate the canonical convoy route from a person’s recovery route or route to an SOS sender. Keep the last valid shared route until an approved replacement applies. Show stale/offline position states with words and update age. A shared destination and stops do not guarantee identical turn-by-turn paths on every phone.</p></div>
+    <div class="rule-group card"><h3>Rooms and membership <span class="req">ROOM-01…12</span></h3><p>Every first join must satisfy the 100m host-proximity rule, even through a code or link. Show pending approval and move-closer/retry states clearly. Verified returning membership is room-specific and does not repeat first-join approval. Host offline does not end the room or transfer host authority.</p></div>
+    <div class="rule-group card"><h3>Proposals and voting <span class="req">VOTE-01…13 · UX-01/04</span></h3><ul><li>Show the proposal, finite deadline and readable Accept/Reject outcome. Default duration is 30 seconds; supported selection is 15–120 seconds.</li><li>Freeze voter eligibility per round; drivers and passengers each get one vote. Do not add votes on reconnect or treat a missing response as a rejection.</li><li>Only the host can end Free Control early. A tie or inconclusive result waits for the host; a clear rejection cannot be overridden as a tie.</li><li>Awaiting Host expires after two minutes as Kept. Applying/Apply Failed are different from Applied; retrying calculation does not create another approval vote.</li></ul></div>
+    <div class="rule-group card"><h3>Co-Pilot <span class="req">CP-01…08 · UX-03</span></h3><p>One passenger slot, separate from convoy membership. Each new connection requires a QR scan. Route changes require an explicit driver <strong>Approve</strong> tap. Speech, a timer or a notification action must not approve the proposal. If the driver does not act, keep the proposal pending and navigation unchanged.</p></div>
+    <div class="rule-group card"><h3>AI destination assistant <span class="req">AI-01…09</span></h3><ul><li>Ask destination category before detailed preferences. Share text conversation and recommendations; label model prose as AI description.</li><li>Resolve a real place before proposing it. Do not invent addresses, opening hours, prices or availability; show uncertainty and manual search when verification fails.</li><li>Use exactly one ordinary route vote per recommendation. “Yes, let’s go” accepts; “Suggest another place” rejects. No automatic vote is cast for the initiator or anyone else.</li><li>Keep text/buttons when speech or the provider fails. AI audio mute is device-local and separate from Walkie-Talkie; AI speech does not require the voice call.</li></ul></div>
+    <div class="rule-group card"><h3>Spotify playlist and music <span class="req">MUSIC-01…06</span></h3><ul><li>Only the host edits the shared playlist or uses shared play, pause and skip controls. A driver, co-pilot, member or AI has no authority from that role alone.</li><li>Members choose locally between group listening, muting and their own playlist. The adopted fallback opens the shared playlist in each member’s own Spotify app/account; do not depict synchronized playback.</li><li>Track metadata is not proof that listening or playback worked. Label stale host data and keep navigation, voting and SOS usable when Spotify is unavailable.</li><li>Cross-phone listening remains integration-gated; the MUSIC-06 fallback requires product acceptance after validation. Do not add a working text song-request or AI music-control feature.</li></ul></div>
+    <div class="rule-group card"><h3>Walkie-Talkie and microphone consent <span class="req">VOICE-01…05 · UX-02</span></h3><ul><li>It is an optional group call, not push-to-talk. Join muted; the member explicitly taps Unmute. Request microphone permission only at the voice task.</li><li>Host Mute All prevents ordinary self-unmute. Use “Muted by host,” not an unexplained disabled microphone.</li><li>Voting/AI sessions may temporarily allow speaking, but permission never activates a microphone. Restore restrictions only after all overlapping exceptions end.</li><li>Mic denied: listen-only where available, with text/buttons intact. Voice unavailable: core tasks remain usable. Request-to-speak channels and per-member grants remain unresolved; concept examples must not present them as confirmed features.</li></ul></div>
+    <div class="rule-group card"><h3>Emergency SOS <span class="req">SOS-01…10</span></h3><ul><li>Prioritise an active incident with sender, type, location and status. Keep multiple incidents separate. Emergency-type examples are illustrative until the type list is approved.</li><li>Seen, I Will Help and Navigate to Member are responses, not resolution. Navigation starts only after an explicit tap and stays separate from the convoy route.</li><li>Dismissing the screen, elapsed time, sender disconnection or leaving the room does not resolve the incident. Keep its marker and active status.</li><li>Only the sender may resolve/cancel, or the host may end another person’s incident with an extra confirmation tap. Other members do not get an End SOS action.</li><li>Show “Not sent — retrying” when offline, stale activation-location age when necessary, and current final status when an old notification opens. One notification attempt per incident is specified; delivery is not guaranteed or repeated automatically.</li><li>SOS coordinates assistance within the group; the specified workflow does not dispatch emergency services automatically.</li></ul></div>
+    <div class="rule-group card"><h3>Non-voice interaction <span class="req">UX-01…04</span></h3><p>Every core voice entry point retains a visible button/text route. Vote, choose duration, End Voting, use AI, respond to SOS and review outcomes without microphone access or audible output. Keep voice, AI audio and music listening preferences separate. Denied permission should not block unrelated actions or produce repeated prompts.</p></div>
+  </section>
+
+  <section id="accessibility" class="print-page">
+    <span class="section-number">06 / ACCESSIBILITY</span><h2>Participation without sound, precise taps or tiny text</h2>
+    <div class="grid">
+      <div class="card"><h3>Text and layout</h3><ul><li>Support native text scaling and longer translations. Test the largest supported text settings with the same features available.</li><li>Use minimum control sizes and flexible rows. Stack side-by-side actions when labels no longer fit.</li><li>Do not clip an important place name, error, status or primary action. Permit multi-line labels where needed.</li><li>Keep critical instructions in body-sized text rather than metadata.</li></ul></div>
+      <div class="card"><h3>Labels and focus</h3><ul><li>Give each control a descriptive accessible name and role. “Mute microphone” is clearer than “Mic.”</li><li>Mark decorative icons as decorative; include names and actions for meaningful map markers.</li><li>Use a logical reading/focus order and visible focus treatment. An icon’s appearance is not its accessible label.</li><li>Announce meaningful results and urgent state changes; avoid reading every countdown tick or location refresh.</li></ul></div>
+      <div class="card"><h3>Beyond colour and audio</h3><ul><li>Pair colour with visible status text, an icon or a boundary. Speaking, muted, offline, pending and SOS states must remain distinct without hue.</li><li>Show readable voting results, AI captions/text and explicit SOS controls. Haptics and sounds can supplement, not replace, the message.</li><li>Keep microphone consent explicit. Enabling a permission or lifting a host restriction is not consent to publish audio.</li><li>Use mint as decoration or a contrast-tested button fill, never as small text on a light surface.</li></ul></div>
+      <div class="card"><h3>Motion and resizing</h3><ul><li>These concept documents contain no animation.</li><li>In implementation, respect Reduce Motion and similar platform settings; avoid large animated map or panel movement when reduced motion is requested.</li><li>Preserve feature access across narrow/wide layouts, landscape and large text. More space can show more of a hierarchy, not grant extra capabilities.</li><li>Use Android-native accessibility semantics and density-aware measurements. SwiftUI examples are design guidance, not Android implementation code.</li></ul></div>
+    </div>
+    <div class="callout"><strong>Review before treating the design as ready.</strong><p>Check small screens, large text, screen-reader order, focus, contrast of the final combinations, permission denial, silent participation, offline/pending states and host/member variants. Static concept images cannot prove usability or accessibility on a real device.</p></div>
+  </section>
+
+  <section id="sources">
+    <span class="section-number">07 / SOURCES &amp; LIMITS</span><h2>What this guide is based on</h2>
+    <div class="sources">
+      <ul><li><strong>Product behaviour:</strong> <a href="../../JalanTerus-PRD.md">JalanTerus-PRD.md</a>, especially functional requirements §6, states §8 and failure handling §13.</li><li><strong>Platform baseline:</strong> <a href="../../Stack.md">Stack.md</a> and <a href="../../system%20design/00-system-overview.md">system design / 00-system-overview.md</a>.</li><li><strong>Feature detail:</strong> the ten feature folders under <code>system design/requirements/</code>. Their proposed architecture, unresolved questions and integration gates must retain those labels.</li><li><strong>Chosen artwork:</strong> <code>brand/abstract/b-shared-heading-tile-v2.svg</code>. Its exact selected tile geometry and colours are embedded in this HTML; there is no remote artwork dependency.</li><li><strong>Transferable skill guidance:</strong> <code>swiftui-pro/SKILL.md</code>, <code>references/design.md</code>, <code>references/accessibility.md</code> and resizable-layout principles: shared constants, flexible content, readable labels, reduced motion and access to the same features. No Swift API implementation or platform migration is claimed.</li><li><strong>Current owner direction:</strong> display spelling <strong>jalanTerus</strong>; chosen Option B folded pointer; UI concept images and style guide before Figma construction.</li></ul>
+      <p><strong>Concept reliability:</strong> maps, routes, traffic, locations, ETAs, names, conversations, counts and place examples in concept images are illustrative design content, not provider data or evidence of working integrations. Do not infer live Spotify listening, ILMU speech, notification delivery or voice permissions from a static mockup.</p>
+      <p><strong>Approval boundary:</strong> this is a proposed local design document. No website has been built or deployed, no Figma construction is represented, and no app integration is validated by this guide. Approve or revise the visual direction and layouts before treating these tokens as final.</p>
+    </div>
+  </section>
+  <footer>jalanTerus · Proposed UI concept style guide · 3 December 2026 · Local, self-contained HTML with no remote dependencies.</footer>
+</main>
+</body>
+</html>

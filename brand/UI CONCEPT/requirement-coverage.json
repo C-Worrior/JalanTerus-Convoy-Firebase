@@ -1,0 +1,2452 @@
+{
+  "schema_version": 1,
+  "app_name": "jalanTerus",
+  "created_date": "2026-12-03",
+  "timezone": "Asia/Kuala_Lumpur",
+  "artifact": "UI concept requirement coverage plan",
+  "status": "conceptual_not_implemented",
+  "platform": {
+    "baseline": "Native Android",
+    "language": "Kotlin",
+    "ui": "Jetpack Compose and Material 3",
+    "source": "Stack.md"
+  },
+  "scope": {
+    "total_functional_requirement_ids": 75,
+    "mapped_requirement_ids": 75,
+    "planned_main_concept_images": 20,
+    "drawn_coverage": "Not audited against artwork. Screen references are a design plan, not proof that every behavior is drawn.",
+    "limitation": "Two main concepts per group illustrate important states. Edge states and integration gates are notes or follow-up designs, not fully drawn flows.",
+    "implementation": "No code, integration, backend rule, notification delivery or acceptance test is implemented or proven by this artifact.",
+    "figma": "No Figma writes before concept approval and the user directs the next step."
+  },
+  "source_policy": {
+    "product_facts": [
+      "JalanTerus-PRD.md",
+      "Stack.md",
+      "system design/10-requirement-traceability.md",
+      "system design/requirements/"
+    ],
+    "instruction_boundary": "Documents supply product requirements; current user messages control design scope and authorization.",
+    "paths": "Source paths are relative to the JalanTerus workspace root.",
+    "qualification": "Retain Adopted default and proposed/fallback qualifications; concepts do not prove provider feasibility."
+  },
+  "groups": [
+    {
+      "number": 1,
+      "name": "Navigation",
+      "prefix": "NAV",
+      "requirement_count": 5,
+      "concept_screens": [
+        "01A",
+        "01B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 2,
+      "name": "Convoy room entry and membership",
+      "prefix": "ROOM",
+      "requirement_count": 12,
+      "concept_screens": [
+        "02A",
+        "02B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 3,
+      "name": "Live locations",
+      "prefix": "LOC",
+      "requirement_count": 3,
+      "concept_screens": [
+        "03A",
+        "03B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 4,
+      "name": "Proposals and voting",
+      "prefix": "VOTE",
+      "requirement_count": 13,
+      "concept_screens": [
+        "04A",
+        "04B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 5,
+      "name": "Co-Pilot",
+      "prefix": "CP",
+      "requirement_count": 8,
+      "concept_screens": [
+        "05A",
+        "05B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 6,
+      "name": "AI destination assistant",
+      "prefix": "AI",
+      "requirement_count": 9,
+      "concept_screens": [
+        "06A",
+        "06B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 7,
+      "name": "Spotify playlist and music",
+      "prefix": "MUSIC",
+      "requirement_count": 6,
+      "concept_screens": [
+        "07A",
+        "07B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 8,
+      "name": "Walkie-Talkie and mute controls",
+      "prefix": "VOICE",
+      "requirement_count": 5,
+      "concept_screens": [
+        "08A",
+        "08B"
+      ],
+      "optional_after_core": true
+    },
+    {
+      "number": 9,
+      "name": "Emergency SOS",
+      "prefix": "SOS",
+      "requirement_count": 10,
+      "concept_screens": [
+        "09A",
+        "09B"
+      ],
+      "optional_after_core": false
+    },
+    {
+      "number": 10,
+      "name": "Non-voice interaction",
+      "prefix": "UX",
+      "requirement_count": 4,
+      "concept_screens": [
+        "10A",
+        "10B"
+      ],
+      "optional_after_core": false
+    }
+  ],
+  "screen_concepts": [
+    {
+      "id": "01A",
+      "name": "01A Navigation",
+      "group": 1,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "NAV-01",
+        "NAV-02",
+        "NAV-05",
+        "VOTE-10",
+        "VOTE-13"
+      ]
+    },
+    {
+      "id": "01B",
+      "name": "01B Recovery",
+      "group": 1,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "NAV-03",
+        "NAV-04",
+        "NAV-05",
+        "SOS-03"
+      ]
+    },
+    {
+      "id": "02A",
+      "name": "02A Join room",
+      "group": 2,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "ROOM-01",
+        "ROOM-02",
+        "ROOM-05",
+        "ROOM-06",
+        "ROOM-07",
+        "ROOM-10",
+        "ROOM-11",
+        "ROOM-12"
+      ]
+    },
+    {
+      "id": "02B",
+      "name": "02B Host requests",
+      "group": 2,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "ROOM-01",
+        "ROOM-03",
+        "ROOM-04",
+        "ROOM-08",
+        "ROOM-09",
+        "UX-04"
+      ]
+    },
+    {
+      "id": "03A",
+      "name": "03A Live map",
+      "group": 3,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "NAV-02",
+        "ROOM-06",
+        "ROOM-09",
+        "ROOM-12",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "SOS-04",
+        "SOS-08"
+      ]
+    },
+    {
+      "id": "03B",
+      "name": "03B Member details",
+      "group": 3,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "LOC-01",
+        "LOC-02",
+        "LOC-03"
+      ]
+    },
+    {
+      "id": "04A",
+      "name": "04A Active vote",
+      "group": 4,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "VOTE-01",
+        "VOTE-02",
+        "VOTE-03",
+        "VOTE-04",
+        "VOTE-05",
+        "VOTE-06",
+        "VOTE-07",
+        "VOTE-09",
+        "VOTE-10",
+        "VOTE-11",
+        "AI-05",
+        "AI-06",
+        "AI-07",
+        "UX-01"
+      ]
+    },
+    {
+      "id": "04B",
+      "name": "04B Host decision",
+      "group": 4,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "ROOM-09",
+        "VOTE-06",
+        "VOTE-07",
+        "VOTE-08",
+        "VOTE-09",
+        "VOTE-11",
+        "VOTE-12",
+        "VOTE-13",
+        "AI-05",
+        "UX-01",
+        "UX-04"
+      ]
+    },
+    {
+      "id": "05A",
+      "name": "05A Co-Pilot invite",
+      "group": 5,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "ROOM-11",
+        "CP-01",
+        "CP-02",
+        "CP-05",
+        "CP-06",
+        "CP-07",
+        "CP-08"
+      ]
+    },
+    {
+      "id": "05B",
+      "name": "05B Driver approval",
+      "group": 5,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "CP-03",
+        "CP-04",
+        "CP-05",
+        "CP-08",
+        "UX-03",
+        "UX-04"
+      ]
+    },
+    {
+      "id": "06A",
+      "name": "06A AI chat",
+      "group": 6,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "AI-06",
+        "AI-08",
+        "UX-01",
+        "UX-02"
+      ]
+    },
+    {
+      "id": "06B",
+      "name": "06B Recommendations",
+      "group": 6,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "AI-01",
+        "AI-03",
+        "AI-04",
+        "AI-05",
+        "AI-06",
+        "AI-07",
+        "AI-08",
+        "AI-09"
+      ]
+    },
+    {
+      "id": "07A",
+      "name": "07A Music member",
+      "group": 7,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "MUSIC-02",
+        "MUSIC-03",
+        "MUSIC-04",
+        "MUSIC-05",
+        "MUSIC-06"
+      ]
+    },
+    {
+      "id": "07B",
+      "name": "07B Host playlist",
+      "group": 7,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "MUSIC-01",
+        "MUSIC-02",
+        "MUSIC-04",
+        "MUSIC-05",
+        "UX-04"
+      ]
+    },
+    {
+      "id": "08A",
+      "name": "08A Voice member",
+      "group": 8,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "AI-08",
+        "MUSIC-04",
+        "VOICE-01",
+        "VOICE-02",
+        "VOICE-03",
+        "VOICE-04",
+        "VOICE-05",
+        "UX-02"
+      ]
+    },
+    {
+      "id": "08B",
+      "name": "08B Host mute controls",
+      "group": 8,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "VOICE-02",
+        "VOICE-03",
+        "VOICE-04"
+      ]
+    },
+    {
+      "id": "09A",
+      "name": "09A SOS sender",
+      "group": 9,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "SOS-01",
+        "SOS-05",
+        "SOS-06",
+        "SOS-08",
+        "SOS-09",
+        "UX-01"
+      ]
+    },
+    {
+      "id": "09B",
+      "name": "09B SOS responder",
+      "group": 9,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "NAV-04",
+        "SOS-02",
+        "SOS-03",
+        "SOS-04",
+        "SOS-05",
+        "SOS-06",
+        "SOS-07",
+        "SOS-08",
+        "SOS-09",
+        "SOS-10",
+        "UX-01"
+      ]
+    },
+    {
+      "id": "10A",
+      "name": "10A Text interaction",
+      "group": 10,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "VOTE-05",
+        "AI-04",
+        "VOICE-05",
+        "UX-01",
+        "UX-02"
+      ]
+    },
+    {
+      "id": "10B",
+      "name": "10B Driving mode",
+      "group": 10,
+      "status": "planned_concept_image",
+      "mapped_requirements": [
+        "VOTE-06",
+        "CP-04",
+        "UX-01",
+        "UX-03",
+        "UX-04"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "NAV-01",
+      "group": 1,
+      "group_name": "Navigation",
+      "required_behavior": "Provide map-based navigation to a selected destination with optional stops in Solo Mode.",
+      "suggested_screens": [
+        "01A"
+      ],
+      "suggested_state": "Solo route preview and active guidance.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 162
+        },
+        {
+          "path": "system design/requirements/Navigation/NAV-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "NAV-02",
+      "group": 1,
+      "group_name": "Navigation",
+      "required_behavior": "Display the same active convoy route, destination, stops, and shared ETA information across room members' devices after an approved update.",
+      "suggested_screens": [
+        "01A",
+        "03A"
+      ],
+      "suggested_state": "Convoy route updated; reconnect refreshes current route.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 163
+        },
+        {
+          "path": "system design/requirements/Navigation/NAV-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "NAV-03",
+      "group": 1,
+      "group_name": "Navigation",
+      "required_behavior": "Offer Return to Convoy Route and Use My Own Route to a separated member. The second option leads to the convoy destination through a suitable individual route.",
+      "suggested_screens": [
+        "01B"
+      ],
+      "suggested_state": "Recovery choice and personal guidance.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 164
+        },
+        {
+          "path": "system design/requirements/Navigation/NAV-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "NAV-04",
+      "group": 1,
+      "group_name": "Navigation",
+      "required_behavior": "Keep individual recovery, private routing, and voluntary navigation to an SOS sender separate from the canonical convoy route.",
+      "suggested_screens": [
+        "01B",
+        "09B"
+      ],
+      "suggested_state": "Personal route clearly distinguished from shared route.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 165
+        },
+        {
+          "path": "system design/requirements/Navigation/NAV-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "NAV-05",
+      "group": 1,
+      "group_name": "Navigation",
+      "required_behavior": "Keep one versioned canonical route with destination, ordered stops, host-origin polyline and ETA. Support car/motorcycle where the provider allows, without promising identical turn-by-turn paths.",
+      "suggested_screens": [
+        "01A",
+        "01B"
+      ],
+      "suggested_state": "Travel-mode selection; provider unsupported; route apply failure.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 166
+        },
+        {
+          "path": "system design/requirements/Navigation/NAV-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-01",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Hosts create rooms; users enter through nearby discovery, room code or an invitation link that opens the installed Android app.",
+      "suggested_screens": [
+        "02A",
+        "02B"
+      ],
+      "suggested_state": "Nearby list, room code, invitation opened and create-room entry.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 170
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-02",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Enforce distance of at most 100 metres from the host for every first-time entrant. Show a clear move-closer message when the requirement is not met.",
+      "suggested_screens": [
+        "02A"
+      ],
+      "suggested_state": "Move closer to host; entry method cannot bypass the distance check.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 171
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-03",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Support host approval of individual requests and Accept All for pending requests.",
+      "suggested_screens": [
+        "02B"
+      ],
+      "suggested_state": "Pending requests, individual approval and Accept All.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 172
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-04",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Support Approval Required, Anyone with the Link, and Link Access Disabled invitation settings. The first two retain first-join proximity enforcement; disabling links stops new link-based entry.",
+      "suggested_screens": [
+        "02B"
+      ],
+      "suggested_state": "Host invitation-settings sheet.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 173
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-05",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Persist verified membership for that room. Returning members do not repeat proximity validation or approval.",
+      "suggested_screens": [
+        "02A"
+      ],
+      "suggested_state": "Verified returning member with Rejoin action.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 174
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-06",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Restore current room information after reconnection. Verification for one room must not authorize first entry into another.",
+      "suggested_screens": [
+        "02A",
+        "03A"
+      ],
+      "suggested_state": "Reconnecting, refreshed room state and different-room first join.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 175
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-07",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Nearby discovery returns active-room name, code and host name within about 200 metres, without exposing host coordinates or the discovery index.",
+      "suggested_screens": [
+        "02A"
+      ],
+      "suggested_state": "Nearby discovery loading, empty and results; no exact host coordinates.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 176
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-07.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-08",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Room Active becomes Ended through the host or 24 hours of inactivity, deleting room-scoped shared data and verification.",
+      "suggested_screens": [
+        "02B"
+      ],
+      "suggested_state": "End Room confirmation, room ended and inactivity expiry.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 177
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-08.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-09",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Host disconnect/leave neither ends the room nor transfers ownership; timed rounds close while host-only actions wait, with host-offline UI.",
+      "suggested_screens": [
+        "02B",
+        "03A",
+        "04B"
+      ],
+      "suggested_state": "Host offline banner; host-only controls unavailable while room continues.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 178
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-09.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-10",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "First join requires both fixes at most 30 seconds old, accuracy at most 50 metres and distance at most 100 metres; otherwise show retry.",
+      "suggested_screens": [
+        "02A"
+      ],
+      "suggested_state": "Inaccurate, stale or unavailable host/entrant location; retry message.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 179
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-10.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-11",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "Users sign in with Google Sign-In through Firebase Authentication before any room or Co-Pilot action. A stable user ID is required for verification and vote deduplication.",
+      "suggested_screens": [
+        "02A",
+        "05A"
+      ],
+      "suggested_state": "Google sign-in gate and cancelled/failed sign-in.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 180
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-11.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "ROOM-12",
+      "group": 2,
+      "group_name": "Convoy room entry and membership",
+      "required_behavior": "A member who leaves a room has Left participation status. Until they rejoin, they cannot read the room's live locations, route, rounds, or SOS records. Rejoining uses their verified membership and needs no proximity check or approval.",
+      "suggested_screens": [
+        "02A",
+        "03A"
+      ],
+      "suggested_state": "Left room with live data hidden; verified Rejoin.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 181
+        },
+        {
+          "path": "system design/requirements/Convoy room entry and membership/ROOM-12.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "LOC-01",
+      "group": 3,
+      "group_name": "Live locations",
+      "required_behavior": "Share member coordinates and heading with other members of the same room.",
+      "suggested_screens": [
+        "03A",
+        "03B"
+      ],
+      "suggested_state": "Room map markers with heading; selected member details.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 185
+        },
+        {
+          "path": "system design/requirements/Live locations/LOC-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "LOC-02",
+      "group": 3,
+      "group_name": "Live locations",
+      "required_behavior": "Target location updates approximately every 3-5 seconds under supported connected conditions.",
+      "suggested_screens": [
+        "03A",
+        "03B"
+      ],
+      "suggested_state": "Last-updated age, stale location and reconnect status.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 186
+        },
+        {
+          "path": "system design/requirements/Live locations/LOC-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "LOC-03",
+      "group": 3,
+      "group_name": "Live locations",
+      "required_behavior": "Display member positions on the shared map so the group can identify separation or delay.",
+      "suggested_screens": [
+        "03A",
+        "03B"
+      ],
+      "suggested_state": "Group map and member list/details reveal separation or delay.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 187
+        },
+        {
+          "path": "system design/requirements/Live locations/LOC-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-01",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Let any member propose a destination or stop change. Record a member-proposer's acceptance as that person's one vote. Do not apply a proposal immediately.",
+      "suggested_screens": [
+        "04A"
+      ],
+      "suggested_state": "Proposal entry and round opened; member-proposer already voted Accept.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 191
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-02",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Freeze eligible member IDs when the round opens. Drivers and passengers receive equal voting rights, one counted vote per eligible person.",
+      "suggested_screens": [
+        "04A"
+      ],
+      "suggested_state": "Frozen eligible participant count and Accept/Reject controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 192
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-03",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Keep eligibility/submitted votes through departure or disconnection. A returning eligible member can vote before closure; first accepted vote is final and cannot duplicate or change.",
+      "suggested_screens": [
+        "04A"
+      ],
+      "suggested_state": "Vote submitted and locked; reconnect before deadline without duplicate vote.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed_with_adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 193
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-04",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Exclude members outside the frozen list from that round, even if they join or reconnect while it is open. They may participate in the next round.",
+      "suggested_screens": [
+        "04A"
+      ],
+      "suggested_state": "Joined after this round started; current round is read-only.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 194
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-05",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Use a finite deadline, default 30 seconds. Before opening, proposer selects Timed/Free Control and 15-120 seconds through voice or screen controls.",
+      "suggested_screens": [
+        "04A",
+        "10A"
+      ],
+      "suggested_state": "Vote setup mode/duration controls; active countdown.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed_with_adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S5"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 195
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-06",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Support timed closure and Free Control. In Free Control, only the host may close early using DONE VOTE or End Voting. The configured deadline still closes the round if the host does nothing.",
+      "suggested_screens": [
+        "04A",
+        "04B",
+        "10B"
+      ],
+      "suggested_state": "Host End Voting in Free Control; configured deadline still closes.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S5"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 196
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-07",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "At closure, compare valid Accept and Reject totals. Accept greater than Reject approves; Reject greater than Accept rejects. Abstentions and missing responses add to neither total. No minimum turnout or absolute-majority quota has been specified.",
+      "suggested_screens": [
+        "04A",
+        "04B"
+      ],
+      "suggested_state": "Readable tally and outcome, including non-response count.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 197
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-07.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-08",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "A tied or otherwise inconclusive result allows the host to approve the proposed change or retain the route. Until a decision is applied, retain the current route.",
+      "suggested_screens": [
+        "04B"
+      ],
+      "suggested_state": "Awaiting host with tied tally and explicit Approve/Keep route actions.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 198
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-08.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-09",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "An approved proposal updates the shared destination/stops, route, and ETA. An ordinary rejection leaves the current route unchanged. A clearly rejected proposal is not eligible for inconclusive-result override.",
+      "suggested_screens": [
+        "04A",
+        "04B"
+      ],
+      "suggested_state": "Approved/applying or rejected/route kept; no override of clear rejection.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 199
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-09.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-10",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "The host sets the room's first destination and stops directly, without a vote. All later changes use proposals.",
+      "suggested_screens": [
+        "01A",
+        "04A"
+      ],
+      "suggested_state": "First shared-route setup versus later destination/stop proposal.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 201
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-10.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-11",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Each room has at most one active round. A round counts as active while Open or Awaiting Host. A new proposal during an active round receives a busy response that identifies the current round.",
+      "suggested_screens": [
+        "04A",
+        "04B"
+      ],
+      "suggested_state": "Another vote is active; open the current round.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 202
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-11.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-12",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "A round Awaiting Host expires after 2 minutes without a host decision. Its outcome is recorded as Kept: the current route is retained, and the room can accept new proposals.",
+      "suggested_screens": [
+        "04B"
+      ],
+      "suggested_state": "Host decision countdown, expiry and current route kept.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 203
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-12.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOTE-13",
+      "group": 4,
+      "group_name": "Proposals and voting",
+      "required_behavior": "Approval enters Applying then Applied. Failure retains the old route and retries automatically or by host action, using the same decision without a new vote.",
+      "suggested_screens": [
+        "04B",
+        "01A"
+      ],
+      "suggested_state": "Applying, Apply Failed, automatic retry and host Retry action.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 204
+        },
+        {
+          "path": "system design/requirements/Proposals and voting/VOTE-13.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-01",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Start Co-Pilot from Solo Mode as a separate session intended for two people in the same vehicle.",
+      "suggested_screens": [
+        "05A"
+      ],
+      "suggested_state": "Solo navigation entry into a separate Co-Pilot invite.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 210
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-02",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Grant access through the session QR code. At most one co-pilot may hold the passenger slot. Hide the QR code or reject further joining while occupied.",
+      "suggested_screens": [
+        "05A"
+      ],
+      "suggested_state": "Open QR invite, scanning and occupied-slot state.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 211
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-03",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Show the driver and co-pilot the same active navigation map, route, and destination.",
+      "suggested_screens": [
+        "05B"
+      ],
+      "suggested_state": "Mirrored solo navigation; stale mirror when driver is offline.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 212
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-04",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Let the co-pilot propose destination or stop changes. Apply them only after the driver taps Approve; otherwise retain the current navigation.",
+      "suggested_screens": [
+        "05B",
+        "10B"
+      ],
+      "suggested_state": "Pending route change with explicit driver Approve/Decline controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 213
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-05",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Let the co-pilot leave voluntarily and the driver remove them or end the session at any time. End their access on departure, removal, or session termination.",
+      "suggested_screens": [
+        "05A",
+        "05B"
+      ],
+      "suggested_state": "Passenger leave; driver remove/end controls; access ended.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 214
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-06",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "Require scanning the QR again for every new connection after departure or removal. Remembered convoy membership is not an alternative authorization method.",
+      "suggested_screens": [
+        "05A"
+      ],
+      "suggested_state": "Passenger left or removed; a fresh QR scan is required.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 215
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-07",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "QR joins use single-use tokens claimed atomically; issue a fresh token when the slot frees and invalidate every token at session end.",
+      "suggested_screens": [
+        "05A"
+      ],
+      "suggested_state": "Used/invalid QR, refreshed QR and ended session.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 216
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-07.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "CP-08",
+      "group": 5,
+      "group_name": "Co-Pilot",
+      "required_behavior": "A temporary network interruption does not release the slot. Explicit leave, driver removal, or session end releases it.",
+      "suggested_screens": [
+        "05A",
+        "05B"
+      ],
+      "suggested_state": "Passenger reconnecting; the occupied slot is retained.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 217
+        },
+        {
+          "path": "system design/requirements/Co-Pilot/CP-08.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-01",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Integrate the intended ILMU service, referred to by the owner as ILMU Code. Confirm runtime API access, model, and speech entitlements during integration.",
+      "suggested_screens": [
+        "06A",
+        "06B"
+      ],
+      "suggested_state": "Assistant unavailable/retry; implementation gate kept outside normal product copy.",
+      "suggested_treatment": "integration_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S2"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 221
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-02",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Ask what category of place the group wants before recommending a destination. Then collect relevant preferences such as food type, budget, and preferred area.",
+      "suggested_screens": [
+        "06A"
+      ],
+      "suggested_state": "Category question before preferences, quick replies and text entry.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S2"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 222
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-03",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Display a recommended place's name and description and provide spoken output. Share the recommendation and the AI conversation with participating members.",
+      "suggested_screens": [
+        "06A",
+        "06B"
+      ],
+      "suggested_state": "Shared chat and recommendation card, with separate audio output control.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S2"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 223
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-04",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Support voice, buttons, and text. Map Yes, let's go to acceptance and Suggest another place to rejection of that recommendation.",
+      "suggested_screens": [
+        "06B",
+        "10A"
+      ],
+      "suggested_state": "Equivalent voice, text and button responses with explicit voting meaning.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 224
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-05",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Submit each recommendation through the ordinary route-voting process exactly once. Reuse eligibility, deadlines, results, and host fallback. Do not introduce a second approval vote.",
+      "suggested_screens": [
+        "06B",
+        "04A",
+        "04B"
+      ],
+      "suggested_state": "Recommendation linked to one ordinary voting round and its current status.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 225
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-06",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "After rejection, gather further preferences or alternatives from members, recommend another place, and start a new round. After approval, update the convoy destination and route.",
+      "suggested_screens": [
+        "06A",
+        "06B",
+        "04A"
+      ],
+      "suggested_state": "Rejection returns to preferences; approval moves to route applying.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 226
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-07",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "An AI-sourced proposal records no automatic vote for anyone, including the member who started the AI session. Every eligible member votes normally.",
+      "suggested_screens": [
+        "06B",
+        "04A"
+      ],
+      "suggested_state": "New AI proposal has no auto-votes; members explicitly vote.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 227
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-07.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-08",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "AI speech works independently of Walkie-Talkie: distribute text, generate audio once per message and play per device unless locally muted.",
+      "suggested_screens": [
+        "06A",
+        "06B",
+        "08A"
+      ],
+      "suggested_state": "Separate AI-audio preference; unavailable speech retains readable text.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S2"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 228
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-08.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "AI-09",
+      "group": 6,
+      "group_name": "AI destination assistant",
+      "required_behavior": "Resolve suggestions to real provider places before proposing them. Never invent addresses, hours, prices or availability; explain uncertainty and offer alternatives/manual search.",
+      "suggested_screens": [
+        "06B"
+      ],
+      "suggested_state": "Provider-resolved place or could-not-verify state; no invented verified facts.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 229
+        },
+        {
+          "path": "system design/requirements/AI destination assistant/AI-09.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-01",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Let the host manage the shared playlist and group playback through the host's Spotify account.",
+      "suggested_screens": [
+        "07B"
+      ],
+      "suggested_state": "Host Spotify connection and shared playlist controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S3"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 233
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-02",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Only the host may add, remove, reorder, play, pause, skip, or change tracks in the shared experience.",
+      "suggested_screens": [
+        "07A",
+        "07B"
+      ],
+      "suggested_state": "Member read-only metadata versus host editing/player controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S3"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 234
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-03",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Let members choose whether to listen on their phones, mute group music, or use their own playlist. Exact playback synchronization is not required.",
+      "suggested_screens": [
+        "07A"
+      ],
+      "suggested_state": "Group listening, local music mute or own-playlist choice.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S3"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 235
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-04",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Members may request a song change through group voice when available; only the host may apply it. A human request is not permission for a member or AI to control Spotify directly.",
+      "suggested_screens": [
+        "07A",
+        "07B",
+        "08A"
+      ],
+      "suggested_state": "Optional voice request context; host remains the only Spotify controller.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 236
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-05",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Treat cross-phone listening as an integration-gated requirement. Do not declare it implemented merely because track metadata or the host's player controls are displayed. See Section 10.",
+      "suggested_screens": [
+        "07A",
+        "07B"
+      ],
+      "suggested_state": "Unavailable/listening setup fallback without a shared-audio claim.",
+      "suggested_treatment": "integration_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S3"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 237
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "MUSIC-06",
+      "group": 7,
+      "group_name": "Spotify playlist and music",
+      "required_behavior": "Pending product acceptance after validation, members open the shared playlist in their own Spotify app/account; host track/playback is metadata, not shared audio proof.",
+      "suggested_screens": [
+        "07A"
+      ],
+      "suggested_state": "Open in Spotify with own-account note and host-now-playing metadata.",
+      "suggested_treatment": "integration_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S3"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 238
+        },
+        {
+          "path": "system design/requirements/Spotify playlist and music/MUSIC-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOICE-01",
+      "group": 8,
+      "group_name": "Walkie-Talkie and mute controls",
+      "required_behavior": "Implement Walkie-Talkie, if included, as a group call without push-to-talk. Members join, speak while unmuted, and see speaking indicators.",
+      "suggested_screens": [
+        "08A"
+      ],
+      "suggested_state": "Join group call, participants and speaking indicators; no push-to-talk.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": true,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 242
+        },
+        {
+          "path": "system design/requirements/Walkie-Talkie and mute controls/VOICE-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOICE-02",
+      "group": 8,
+      "group_name": "Walkie-Talkie and mute controls",
+      "required_behavior": "Allow individual mute/unmute when host restrictions are inactive. Let the host disable the feature or activate Mute All.",
+      "suggested_screens": [
+        "08A",
+        "08B"
+      ],
+      "suggested_state": "Member mute toggle; host Mute All and voice-disable controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": true,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 243
+        },
+        {
+          "path": "system design/requirements/Walkie-Talkie and mute controls/VOICE-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOICE-03",
+      "group": 8,
+      "group_name": "Walkie-Talkie and mute controls",
+      "required_behavior": "While Mute All is active, prevent member self-unmute. Only the host can restore access, except for the temporary voting/AI-session permission below. Members should request access when their vehicle is safely stopped.",
+      "suggested_screens": [
+        "08A",
+        "08B"
+      ],
+      "suggested_state": "Muted by host, safe speaking-access request and host restore controls.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": true,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 244
+        },
+        {
+          "path": "system design/requirements/Walkie-Talkie and mute controls/VOICE-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOICE-04",
+      "group": 8,
+      "group_name": "Walkie-Talkie and mute controls",
+      "required_behavior": "During voting or AI suggestion sessions, temporarily permit all members to speak. Preserve their choice to remain muted; do not automatically open microphones. Restore previous settings after the applicable session ends.",
+      "suggested_screens": [
+        "08A",
+        "08B"
+      ],
+      "suggested_state": "Temporary permission banner; mic stays off until the user unmutes.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": true,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 245
+        },
+        {
+          "path": "system design/requirements/Walkie-Talkie and mute controls/VOICE-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "VOICE-05",
+      "group": 8,
+      "group_name": "Walkie-Talkie and mute controls",
+      "required_behavior": "Keep Walkie-Talkie optional after core features. Its absence must not prevent button/text voting or text AI interaction. Shared AI speech remains a separate core integration requirement.",
+      "suggested_screens": [
+        "08A",
+        "10A"
+      ],
+      "suggested_state": "Voice absent/unavailable while core text/buttons and independent AI audio remain.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": true,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 246
+        },
+        {
+          "path": "system design/requirements/Walkie-Talkie and mute controls/VOICE-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-01",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Allow a room member to activate an SOS containing sender identity, emergency type, location, and active status.",
+      "suggested_screens": [
+        "09A"
+      ],
+      "suggested_state": "Emergency type, Activate SOS and active incident details.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 250
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-02",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Give the alert priority over ordinary in-app popups. Support Seen, I Will Help, and Navigate to Member. Show member responses to the group.",
+      "suggested_screens": [
+        "09B"
+      ],
+      "suggested_state": "Priority alert, Seen/I Will Help/Navigate actions and response list.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 251
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-03",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Start navigation to the sender only when a member selects it. A response or navigation action does not resolve the SOS.",
+      "suggested_screens": [
+        "09B",
+        "01B"
+      ],
+      "suggested_state": "Explicit Navigate action; incident remains Active during personal guidance.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 252
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-04",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Let members dismiss the alert screen while retaining the SOS marker and active room status.",
+      "suggested_screens": [
+        "09B",
+        "03A"
+      ],
+      "suggested_state": "Alert dismissed with persistent Active badge/map marker.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 253
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-05",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Let the sender choose Problem Resolved or Cancel SOS. Let the host end it if the sender cannot use their phone, with extra confirmation. Reject resolution attempts by other members.",
+      "suggested_screens": [
+        "09A",
+        "09B"
+      ],
+      "suggested_state": "Sender resolve/cancel; host second confirmation; no responder resolve control.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 254
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-05.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-06",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Distribute the final status to the room. Do not end SOS automatically because time passes or the sender disconnects.",
+      "suggested_screens": [
+        "09A",
+        "09B"
+      ],
+      "suggested_state": "Active while sender offline; propagated Resolved/Cancelled result.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 255
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-06.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-07",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Attempt background/closed-app notifications and deep-link to current incident details; real delivery depends on connection/settings and requires device validation.",
+      "suggested_screens": [
+        "09B"
+      ],
+      "suggested_state": "Notification entry, permission denied and current/resolved incident load.",
+      "suggested_treatment": "integration_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [
+        "S4"
+      ],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 256
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-07.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-08",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "Multiple incidents may be active at once, each tracked separately. Each member receives one notification attempt per incident; there are no automatic repeat alerts in version 1.",
+      "suggested_screens": [
+        "09A",
+        "09B",
+        "03A"
+      ],
+      "suggested_state": "Incident list/count and separately selected incident.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 257
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-08.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-09",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "An incident stores the sender's location at activation. While it is active, the map shows the sender's live position from room location sharing.",
+      "suggested_screens": [
+        "09A",
+        "09B"
+      ],
+      "suggested_state": "Activation point distinct from live position; age-labelled stale fallback.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 258
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-09.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "SOS-10",
+      "group": 9,
+      "group_name": "Emergency SOS",
+      "required_behavior": "If the sender leaves the room, the incident remains active and visible. The host can end it with extra confirmation.",
+      "suggested_screens": [
+        "09B"
+      ],
+      "suggested_state": "Sender left, incident still Active and host confirmation available.",
+      "suggested_treatment": "edge_state_note",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "adopted_default",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 259
+        },
+        {
+          "path": "system design/requirements/Emergency SOS/SOS-10.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "UX-01",
+      "group": 10,
+      "group_name": "Non-voice interaction",
+      "required_behavior": "Show voting buttons and outcomes, AI text interaction, voting-duration controls, host End Voting and clearly labelled SOS controls.",
+      "suggested_screens": [
+        "10A",
+        "10B",
+        "04A",
+        "04B",
+        "06A",
+        "09A",
+        "09B"
+      ],
+      "suggested_state": "Visible controls and readable text status for each task.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 263
+        },
+        {
+          "path": "system design/requirements/Non-voice interaction/UX-01.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "UX-02",
+      "group": 10,
+      "group_name": "Non-voice interaction",
+      "required_behavior": "Core tasks must remain usable when microphone access is declined, audio cannot be heard, or a user chooses to stay muted.",
+      "suggested_screens": [
+        "10A",
+        "08A",
+        "06A"
+      ],
+      "suggested_state": "Microphone denied/audio off with working text and button paths.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 264
+        },
+        {
+          "path": "system design/requirements/Non-voice interaction/UX-02.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "UX-03",
+      "group": 10,
+      "group_name": "Non-voice interaction",
+      "required_behavior": "Co-Pilot route approval remains an explicit driver tap, even if other parts of the app support voice commands.",
+      "suggested_screens": [
+        "10B",
+        "05B"
+      ],
+      "suggested_state": "Explicit driver Approve button; speech never substitutes this tap.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 265
+        },
+        {
+          "path": "system design/requirements/Non-voice interaction/UX-03.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    },
+    {
+      "id": "UX-04",
+      "group": 10,
+      "group_name": "Non-voice interaction",
+      "required_behavior": "Driver/host approval, rejection, End Voting, fallback and music actions use large single-tap controls without text entry.",
+      "suggested_screens": [
+        "10B",
+        "05B",
+        "04B",
+        "07B",
+        "02B"
+      ],
+      "suggested_state": "Large single-tap driver/host actions without keyboard dependence.",
+      "suggested_treatment": "main_screen",
+      "coverage_status": "mapped_to_planned_concepts_not_implemented",
+      "source_status": "confirmed",
+      "optional_scope": false,
+      "feasibility_gates": [],
+      "sources": [
+        {
+          "path": "JalanTerus-PRD.md",
+          "line": 266
+        },
+        {
+          "path": "system design/requirements/Non-voice interaction/UX-04.md"
+        }
+      ],
+      "source_traceability": "system design/10-requirement-traceability.md"
+    }
+  ],
+  "cross_cutting_design_guidance": {
+    "source_skill": "C:/Users/Asus/.agents/skills/swiftui-pro/SKILL.md",
+    "source_references": [
+      "references/design.md",
+      "references/accessibility.md"
+    ],
+    "application": "Transfer general design/accessibility principles to Android Compose; retain the Android baseline and do not adopt iOS APIs or deployment targets.",
+    "principles": [
+      "Use shared typography, spacing, colour, radius and motion tokens consistently.",
+      "Respect system text scaling; wrap/reflow longer labels instead of shrinking them to fit.",
+      "Give interactive icons accessible action labels; visually label critical host, driver and SOS controls.",
+      "Represent status with readable text and icons as well as colour or sound.",
+      "Use semantic buttons with generous Android touch areas; 48 dp is the concept target, subject to implementation validation.",
+      "Respect reduced-motion preferences; motion must not be the sole route, vote or emergency signal.",
+      "Preserve features at narrow widths/large text sizes; map functions also need member lists and text summaries.",
+      "Separate speaking permission from microphone state and group-music mute from AI-audio mute.",
+      "Host/driver actions avoid a keyboard; member/passenger text remains available in appropriate states."
+    ],
+    "validation_status": "Design criteria only; no accessibility, contrast, TalkBack, touch-target, localization or device validation is claimed."
+  },
+  "key_pitfalls": [
+    "The validated total is 75 functional IDs, not 85: 5 NAV + 12 ROOM + 3 LOC + 13 VOTE + 8 CP + 9 AI + 6 MUSIC + 5 VOICE + 10 SOS + 4 UX.",
+    "Every first-time link/code join needs the 100-metre proximity check; nearby discovery has a separate approximately 200-metre radius.",
+    "Leaving removes live-room access until rejoin even though verification persists; membership, participation and presence are separate.",
+    "Host offline does not end the room or transfer ownership; host-only actions wait.",
+    "Do not promise identical turn-by-turn paths, automatic separation detection, full offline navigation or guaranteed location refresh.",
+    "Most votes wins is not a majority-of-all-members rule. Preserve frozen voters, first-vote finality and non-response treatment.",
+    "Host fallback applies only to ties/inconclusive votes. Route-apply failure retains the old route and retries the same approved decision without another vote.",
+    "Co-Pilot is a separate solo session with one passenger and driver tap approval. Convoy verification and speech cannot substitute QR access/approval; disconnect does not free the slot.",
+    "AI recommendations start with zero automatic votes and enter the ordinary voting process exactly once, with no second approval stage.",
+    "Illustrative concept places must not have invented verified badges, hours, prices or addresses; real recommendations require provider grounding.",
+    "AI speech is separate from optional Walkie-Talkie; audio-off/mic-denied core flows remain usable.",
+    "Spotify metadata does not prove shared audio. Own-account Open in Spotify is a fallback requiring product acceptance after the spike.",
+    "Walkie-Talkie is a group call, not push-to-talk. Temporary permission never activates a microphone or overrides a chosen mute.",
+    "SOS Seen, I Will Help, navigation and dismissal do not resolve an incident. Only sender or host with extra confirmation can end it.",
+    "Multiple SOS incidents can persist independently through sender disconnect/leave. Background delivery is conditional, with one notification attempt per incident/member in v1.",
+    "Map thumbnails, QR shapes, members, places, counts and times in images are illustrative; a displayed QR is not a functioning invite."
+  ]
+}

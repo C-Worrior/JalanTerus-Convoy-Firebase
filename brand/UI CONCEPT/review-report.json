@@ -1,0 +1,27 @@
+{
+  "screen_count": 25,
+  "feature_boards": 11,
+  "functional_groups": 10,
+  "requirement_ids": 75,
+  "missing_links": [],
+  "svg_xml": "valid",
+  "review": "Static source and layout review only. No app/runtime/accessibility certification.",
+  "sources": "PRD and local system design files",
+  "skill": "swiftui-pro design, accessibility, navigation and resizability guidance",
+  "figma": "not started",
+  "text_bounds_issues": [],
+  "text_check_limit": "Text width and vertical bounds only; visual review checks overlap and content semantics.",
+  "reviewed_feature_groups": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ]
+}
