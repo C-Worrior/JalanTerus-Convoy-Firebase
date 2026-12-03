@@ -51,6 +51,14 @@ data class CreatedRoom(
     val inviteLink: String?,
 )
 
+/** ROOM-07: Discovery result intentionally omits host coordinates and distance. */
+data class NearbyRoom(
+    val roomId: String,
+    val name: String,
+    val code: String,
+    val hostDisplayName: String,
+)
+
 data class JoinOutcome(
     val roomId: String,
     val status: JoinResultStatus,
@@ -93,11 +101,7 @@ sealed interface RoomReadState {
     data object EndedOrNotFound : RoomReadState
 }
 
-/**
- * Room command and observation contract for ROOM-01..ROOM-12.
- * Slice 2 covers ROOM-01, 03, 04, 05, 06, 11, 12; Slice 3 adds discovery (ROOM-07),
- * endRoom / 24 h sweep (ROOM-08), and host offline status (ROOM-09).
- */
+/** Room command and observation contract for ROOM-01..ROOM-12. */
 interface RoomRepository {
     suspend fun createRoom(
         name: String,
@@ -105,6 +109,8 @@ interface RoomRepository {
         fix: EntrantFix,
         requestId: String? = null,
     ): CommandResult<CreatedRoom>
+
+    suspend fun findNearbyRooms(fix: EntrantFix): CommandResult<List<NearbyRoom>>
 
     suspend fun requestJoin(
         roomRef: RoomRef,
@@ -126,9 +132,13 @@ interface RoomRepository {
 
     suspend fun rejoinRoom(roomId: String): CommandResult<RoomMeta>
 
+    suspend fun endRoom(roomId: String): CommandResult<Unit>
+
     fun observeRoomReadState(roomId: String): Flow<RoomReadState>
 
     fun observePendingRequests(roomId: String): Flow<List<JoinRequestRecord>>
 
     fun observeUserRooms(): Flow<List<UserRoomEntry>>
+
+    fun observeHostOnline(roomId: String): Flow<Boolean>
 }

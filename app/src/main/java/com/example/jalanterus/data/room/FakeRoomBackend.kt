@@ -1,6 +1,7 @@
 package com.example.jalanterus.data.room
 
 import com.example.jalanterus.core.model.CommandResult
+import com.example.jalanterus.core.model.LatLng
 import com.example.jalanterus.core.model.LocationFix
 import com.example.jalanterus.core.model.Participation
 import com.example.jalanterus.core.model.RoomContext
@@ -16,20 +17,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 
-
 typealias LocationMap = Map<Uid, LocationFix>
 typealias PresenceMap = Map<Uid, PresenceState>
-
 
 /**
  * DEMO/TEST ONLY — LOCAL SIMULATION: not real Firebase.
  *
- * In-memory trusted backend simulation for ROOM-01, 02, 03, 04, 05, 06, 10, 11, 12.
+ * In-memory trusted backend simulation for ROOM-01..ROOM-12.
  * Implements both [RoomRepository] (commands) and [RoomContext] (read-only view for other features).
  *
  * Production authority boundary: in production, identity comes from Firebase Auth, commands run
- * in TypeScript Cloud Functions (`functions/src/rooms.ts`), and read isolation is enforced by
- * RTDB Security Rules (`participants/{uid}/status == 'active'`).
+ * in TypeScript Cloud Functions (`functions/src/rooms.ts`, `sweepExpiredRooms`), and read isolation
+ * plus deny-all on `discoveryIndex` are enforced by RTDB Security Rules.
  */
 class FakeRoomBackend(
     private val clock: FakeClock = FakeClock(),
@@ -39,21 +38,29 @@ class FakeRoomBackend(
     // TODO(ROOM-01): App Links domain and room code format are TBD in system design/07.
     private val appLinksBaseUrl = "https://jalanterus.example/r/"
 
+    /** Backend-only discovery record (ROOM-07). Never exposed to clients. */
+    private data class DiscoveryEntry(
+        val position: LatLng,
+        val updatedAtMs: Long,
+    )
+
     private data class StoredRoom(
         val meta: RoomMeta,
         val verifiedMembers: Map<Uid, Long>, // uid -> verifiedAtMs (separate from participation/presence)
         val participants: Map<Uid, RoomMember>,
-        val presence: Map<Uid, PresenceState>,
-        val locations: Map<Uid, LocationFix>,
+        val presence: PresenceMap,
+        val presenceLastChanged: Map<Uid, Long>,
+        val locations: LocationMap,
         val joinRequests: Map<Uid, JoinRequestRecord>,
         val route: SharedRoute?,
     )
 
     private data class BackendSnapshot(
         val rooms: Map<String, StoredRoom> = emptyMap(),
-        val roomCodes: Map<String, String> = emptyMap(),          // code -> roomId
-        val roomInvites: Map<String, String> = emptyMap(),        // active inviteToken -> roomId
-        val revokedInvites: Map<String, String> = emptyMap(),     // disabled/replaced token -> roomId
+        val roomCodes: Map<String, String> = emptyMap(),             // code -> roomId
+        val roomInvites: Map<String, String> = emptyMap(),           // active inviteToken -> roomId
+        val revokedInvites: Map<String, String> = emptyMap(),        // disabled/replaced token -> roomId
+        val discoveryIndex: Map<String, DiscoveryEntry> = emptyMap(), // roomId -> DiscoveryEntry (backend-only)
         val createRequestIds: Map<String, CreatedRoom> = emptyMap(), // "$uid:$requestId" -> CreatedRoom
     )
 
@@ -103,6 +110,22 @@ class FakeRoomBackend(
                 // Reconnect restores authoritative backend state (ROOM-06).
                 observedState.value = liveState.value
             }
+        }
+    }
+
+    /** Test/demo helper: simulates another device (such as the host) going offline/online (ROOM-09). */
+    fun setMemberPresenceForDemo(roomId: String, uid: Uid, state: PresenceState) {
+        synchronized(lock) {
+            val snap = liveState.value
+            val room = snap.rooms[roomId] ?: return
+            if (room.meta.status != RoomStatus.ACTIVE) return
+            if (!room.participants.containsKey(uid)) return
+            val nowMs = clock.now()
+            val updatedRoom = room.copy(
+                presence = room.presence + (uid to state),
+                presenceLastChanged = room.presenceLastChanged + (uid to nowMs),
+            )
+            commitLocked(snap.copy(rooms = snap.rooms + (roomId to updatedRoom)))
         }
     }
 
@@ -203,6 +226,7 @@ class FakeRoomBackend(
                 verifiedMembers = mapOf(uid to nowMs),
                 participants = mapOf(uid to RoomMember(uid, hostName, RoomRole.HOST, Participation.ACTIVE)),
                 presence = mapOf(uid to PresenceState.CONNECTED),
+                presenceLastChanged = mapOf(uid to nowMs),
                 locations = mapOf(uid to hostLocation),
                 joinRequests = emptyMap(),
                 route = null,
@@ -222,10 +246,50 @@ class FakeRoomBackend(
                     rooms = snap.rooms + (roomId to storedRoom),
                     roomCodes = snap.roomCodes + (code to roomId),
                     roomInvites = updatedInvites,
+                    discoveryIndex = snap.discoveryIndex + (roomId to DiscoveryEntry(fix.position, nowMs)),
                     createRequestIds = updatedReqIds,
                 )
             )
             CommandResult.Ok(created)
+        }
+    }
+
+    override suspend fun findNearbyRooms(fix: EntrantFix): CommandResult<List<NearbyRoom>> {
+        preflightCommand()?.let { return it }
+
+        return synchronized(lock) {
+            if (_currentUid.value == null) return@synchronized authRequired()
+
+            // TODO(DR-05): Rate limits for nearby discovery are Decision required.
+            val fixCheck = RoomRules.validateEntrantFix(fix)
+            if (fixCheck is CommandResult.Rejected) return@synchronized fixCheck
+
+            val nowMs = clock.now()
+            val snap = liveState.value
+            val results = mutableListOf<NearbyRoom>()
+
+            for ((roomId, indexEntry) in snap.discoveryIndex) {
+                val indexDist = RoomRules.haversineMeters(fix.position, indexEntry.position)
+                if (indexDist > RoomRules.DISCOVERY_RADIUS_M) continue
+
+                val room = snap.rooms[roomId] ?: continue
+                if (room.meta.status != RoomStatus.ACTIVE) continue
+
+                // ROOM-07 & TODO(U-13): Re-check candidate host's live fix; exclude stale/inaccurate/far hosts.
+                val hostFix = room.locations[room.meta.hostUid]
+                if (!RoomRules.isHostFixValid(hostFix, nowMs)) continue
+                val liveDist = RoomRules.haversineMeters(fix.position, hostFix!!.position)
+                if (liveDist > RoomRules.DISCOVERY_RADIUS_M) continue
+
+                results += NearbyRoom(
+                    roomId = room.meta.roomId,
+                    name = room.meta.name,
+                    code = room.meta.code,
+                    hostDisplayName = room.meta.hostDisplayName,
+                )
+            }
+
+            CommandResult.Ok(results)
         }
     }
 
@@ -276,6 +340,7 @@ class FakeRoomBackend(
                     meta = room.meta.copy(lastActivityAtMs = nowMs),
                     participants = room.participants + (uid to RoomMember(uid, name, role, Participation.ACTIVE)),
                     presence = room.presence + (uid to PresenceState.CONNECTED),
+                    presenceLastChanged = room.presenceLastChanged + (uid to nowMs),
                 )
                 commitLocked(snap.copy(rooms = snap.rooms + (resolvedRoomId to reactivated)))
                 return@synchronized CommandResult.Ok(JoinOutcome(resolvedRoomId, JoinResultStatus.ALREADY_VERIFIED))
@@ -482,12 +547,20 @@ class FakeRoomBackend(
                 room.locations
             }
 
+            // ROOM-07: Host can re-index discovery position via updateRoomSettings(fix).
+            val updatedDiscovery = if (fix != null) {
+                snap.discoveryIndex + (roomId to DiscoveryEntry(fix.position, nowMs))
+            } else {
+                snap.discoveryIndex
+            }
+
             val updatedRoom = room.copy(meta = updatedMeta, locations = updatedLocations)
             commitLocked(
                 snap.copy(
                     rooms = snap.rooms + (roomId to updatedRoom),
                     roomInvites = newInvites,
                     revokedInvites = newRevoked,
+                    discoveryIndex = updatedDiscovery,
                 )
             )
             CommandResult.Ok(updatedMeta)
@@ -509,12 +582,14 @@ class FakeRoomBackend(
             }
 
             // ROOM-12 & ADR-07: set participation Left and delete own location & presence.
-            // Verified membership, votes, eligibility, and SOS records remain untouched.
+            // Host leaving does not end the room (ROOM-09). Verified membership, votes, and SOS untouched.
+            val nowMs = clock.now()
             val updatedRoom = room.copy(
-                meta = room.meta.copy(lastActivityAtMs = clock.now()),
+                meta = room.meta.copy(lastActivityAtMs = nowMs),
                 participants = room.participants + (uid to member.copy(participation = Participation.LEFT)),
                 locations = room.locations - uid,
                 presence = room.presence - uid,
+                presenceLastChanged = room.presenceLastChanged - uid,
             )
             commitLocked(snap.copy(rooms = snap.rooms + (roomId to updatedRoom)))
             CommandResult.Ok(Unit)
@@ -548,9 +623,52 @@ class FakeRoomBackend(
                 meta = room.meta.copy(lastActivityAtMs = nowMs),
                 participants = room.participants + (uid to RoomMember(uid, name, role, Participation.ACTIVE)),
                 presence = room.presence + (uid to PresenceState.CONNECTED),
+                presenceLastChanged = room.presenceLastChanged + (uid to nowMs),
             )
             commitLocked(snap.copy(rooms = snap.rooms + (roomId to updatedRoom)))
             CommandResult.Ok(updatedRoom.meta)
+        }
+    }
+
+    override suspend fun endRoom(roomId: String): CommandResult<Unit> {
+        preflightCommand()?.let { return it }
+
+        return synchronized(lock) {
+            val uid = _currentUid.value ?: return@synchronized authRequired()
+            val snap = liveState.value
+            val room = snap.rooms[roomId] ?: return@synchronized roomNotFound()
+            if (room.meta.hostUid != uid) {
+                return@synchronized notHost()
+            }
+
+            endAndDeleteRoomLocked(roomId)
+            CommandResult.Ok(Unit)
+        }
+    }
+
+    /**
+     * ROOM-08: Simulates the hourly Cloud Scheduler `sweepExpiredRooms` job driven by [FakeClock].
+     * Returns the room IDs that were inactive for at least 24 hours and deleted.
+     */
+    fun sweepExpiredRooms(): List<String> {
+        return synchronized(lock) {
+            val nowMs = clock.now()
+            val activeRoomIds = liveState.value.discoveryIndex.keys.toList() // ADR-04: enumerate via discoveryIndex
+            val expiredIds = mutableListOf<String>()
+
+            for (roomId in activeRoomIds) {
+                val room = liveState.value.rooms[roomId] ?: continue
+                // TODO(U-03): Inactivity = latest of lastActivityAt, newest location ts, newest presence change.
+                val latestLocationTs = room.locations.values.maxOfOrNull { it.tsMs } ?: Long.MIN_VALUE
+                val latestPresenceTs = room.presenceLastChanged.values.maxOfOrNull { it } ?: Long.MIN_VALUE
+                val latestActivityMs = maxOf(room.meta.lastActivityAtMs, latestLocationTs, latestPresenceTs)
+
+                if (nowMs - latestActivityMs >= INACTIVITY_EXPIRY_MS) {
+                    endAndDeleteRoomLocked(roomId)
+                    expiredIds += roomId
+                }
+            }
+            expiredIds
         }
     }
 
@@ -618,6 +736,16 @@ class FakeRoomBackend(
                 }
         }
 
+    /** ROOM-09: True when the host is both Active in the room and Connected. */
+    override fun observeHostOnline(roomId: String): Flow<Boolean> =
+        combine(observedState, _currentUid) { snap, uid ->
+            val room = snap.rooms[roomId] ?: return@combine false
+            if (!canReadLiveRoom(room, uid)) return@combine false
+            val hostUid = room.meta.hostUid
+            room.participants[hostUid]?.participation == Participation.ACTIVE &&
+                    room.presence[hostUid] == PresenceState.CONNECTED
+        }
+
     fun observePresence(roomId: String): Flow<PresenceMap> {
         return combine(observedState, _currentUid) { snap, uid ->
             val room = snap.rooms[roomId] ?: return@combine emptyMap()
@@ -627,6 +755,28 @@ class FakeRoomBackend(
     }
 
     // --- Internal helpers ---
+
+    private fun endAndDeleteRoomLocked(roomId: String) {
+        val snap = liveState.value
+        val room = snap.rooms[roomId] ?: return
+
+        // Phase 1 (ADR-08): mark status ENDED so observers transition cleanly.
+        val endedRoom = room.copy(meta = room.meta.copy(status = RoomStatus.ENDED))
+        commitLocked(snap.copy(rooms = snap.rooms + (roomId to endedRoom)))
+
+        // Phase 2 (ADR-08 & TODO(U-14)): delete all room data, indexes, and restore entries (no tombstone).
+        val afterPhase1 = liveState.value
+        commitLocked(
+            afterPhase1.copy(
+                rooms = afterPhase1.rooms - roomId,
+                roomCodes = afterPhase1.roomCodes - room.meta.code,
+                roomInvites = afterPhase1.roomInvites.filterValues { it != roomId },
+                revokedInvites = afterPhase1.revokedInvites.filterValues { it != roomId },
+                discoveryIndex = afterPhase1.discoveryIndex - roomId,
+                createRequestIds = afterPhase1.createRequestIds.filterValues { it.roomId != roomId },
+            )
+        )
+    }
 
     private suspend fun preflightCommand(): CommandResult.Rejected? {
         val wait = latencyMs
@@ -660,15 +810,20 @@ class FakeRoomBackend(
             verifiedMembers = room.verifiedMembers + (uid to nowMs),
             participants = room.participants + (uid to RoomMember(uid, displayName, role, Participation.ACTIVE)),
             presence = room.presence + (uid to PresenceState.CONNECTED),
+            presenceLastChanged = room.presenceLastChanged + (uid to nowMs),
             joinRequests = room.joinRequests + (uid to approvedRecord),
         )
     }
 
     private fun updatePresenceLocked(uid: Uid, state: PresenceState) {
         val snap = liveState.value
+        val nowMs = clock.now()
         val updatedRooms = snap.rooms.mapValues { (_, room) ->
             if (room.participants[uid]?.participation == Participation.ACTIVE) {
-                room.copy(presence = room.presence + (uid to state))
+                room.copy(
+                    presence = room.presence + (uid to state),
+                    presenceLastChanged = room.presenceLastChanged + (uid to nowMs),
+                )
             } else {
                 room
             }
@@ -709,6 +864,7 @@ class FakeRoomBackend(
         CommandResult.Rejected("NOT_HOST", "Only the convoy host can perform this action.")
 
     companion object {
+        const val INACTIVITY_EXPIRY_MS: Long = 24L * 60L * 60L * 1_000L
         private const val CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
         fun defaultCodeGenerator(): () -> String {
