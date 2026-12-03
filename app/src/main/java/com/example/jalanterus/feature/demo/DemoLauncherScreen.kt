@@ -20,5 +20,6 @@ fun DemoLauncherScreen(open: (route: String) -> Unit, modifier: Modifier = Modif
         LargeActionButton("Navigation: Convoy map and recovery (NAV-02 to NAV-05)", { open("convoy") })
         LargeActionButton("Voice: Walkie-Talkie (VOICE-01 to VOICE-05, draft)", { open("voice") })
         LargeActionButton("SOS: Emergency SOS (SOS-01 to SOS-10, draft)", { open("sos") })
+        LargeActionButton("Voice, Buttons & Text (UX-01 to UX-04)", { open("access") })
     }
 }

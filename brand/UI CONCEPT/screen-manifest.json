@@ -1,0 +1,300 @@
+{
+  "status": "Concept for approval; not implemented",
+  "displayName": "jalanTerus",
+  "approvedLogo": "Option B / Shared Heading",
+  "screenCount": 25,
+  "groups": [
+    {
+      "number": "00",
+      "title": "Start here",
+      "requirements": "Identity and mode entry",
+      "screens": [
+        "00A",
+        "00B"
+      ],
+      "notes": [
+        "Google sign-in before rooms or Co-Pilot.",
+        "Solo, Convoy and Co-Pilot remain distinct.",
+        "Setup and search happen while safely stopped."
+      ]
+    },
+    {
+      "number": "01",
+      "title": "Navigation",
+      "requirements": "NAV-01\u201305",
+      "screens": [
+        "01A",
+        "01B",
+        "01C"
+      ],
+      "notes": [
+        "Shared destination, stops and ETA.",
+        "Recovery is private; shared route stays intact.",
+        "Car and motorcycle support is provider-dependent."
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Convoy room entry and membership",
+      "requirements": "ROOM-01\u201312",
+      "screens": [
+        "02A",
+        "02B",
+        "02C"
+      ],
+      "notes": [
+        "Every first join needs proximity \u2264100 m.",
+        "Code or link never bypasses this check.",
+        "Verified rejoin needs no new approval.",
+        "Host offline does not end the room."
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Live locations",
+      "requirements": "LOC-01\u201303",
+      "screens": [
+        "03A",
+        "03B"
+      ],
+      "notes": [
+        "Names and update age accompany markers.",
+        "3\u20135 s is a connected-condition target.",
+        "Stale threshold remains a design decision."
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Proposals and voting",
+      "requirements": "VOTE-01\u201313",
+      "screens": [
+        "04A",
+        "04B"
+      ],
+      "notes": [
+        "One vote per frozen eligible person.",
+        "Default 30 s; setup range 15\u2013120 s.",
+        "Only host ends Free Control early.",
+        "Retry failed apply without another vote."
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Co-Pilot",
+      "requirements": "CP-01\u201308",
+      "screens": [
+        "05A",
+        "05B"
+      ],
+      "notes": [
+        "Separate solo session; exactly one passenger.",
+        "Fresh single-use QR after leave/removal.",
+        "A temporary outage keeps the slot.",
+        "Driver approval is an explicit tap."
+      ]
+    },
+    {
+      "number": "06",
+      "title": "AI destination assistant",
+      "requirements": "AI-01\u201309",
+      "screens": [
+        "06A",
+        "06B"
+      ],
+      "notes": [
+        "Category and preferences precede suggestions.",
+        "Place identity must be provider-grounded.",
+        "One ordinary vote; no auto-vote.",
+        "AI audio is independent of Walkie-Talkie."
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Spotify playlist and music",
+      "requirements": "MUSIC-01\u201306",
+      "screens": [
+        "07A",
+        "07B"
+      ],
+      "notes": [
+        "Only host edits and controls playback.",
+        "Members use their own Spotify account.",
+        "Metadata does not prove synchronized audio.",
+        "Cross-phone listening remains gated."
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Walkie-Talkie and mute controls",
+      "requirements": "VOICE-01\u201305",
+      "screens": [
+        "08A",
+        "08B"
+      ],
+      "notes": [
+        "Optional group call, not push-to-talk.",
+        "Microphone stays off until explicit unmute.",
+        "Mute All restricts member self-unmute.",
+        "Vote/AI exceptions never open a mic."
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Emergency SOS",
+      "requirements": "SOS-01\u201310",
+      "screens": [
+        "09A",
+        "09B",
+        "09C"
+      ],
+      "notes": [
+        "Dismiss, respond and navigate do not resolve.",
+        "Only sender or host can end an incident.",
+        "Host ending another SOS needs confirmation.",
+        "Multiple active incidents stay separate."
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Non-voice interaction",
+      "requirements": "UX-01\u201304",
+      "screens": [
+        "10A",
+        "10B"
+      ],
+      "notes": [
+        "Core tasks work with mic denied or muted.",
+        "Text outcomes accompany state and colour.",
+        "Driver/host actions use large single taps.",
+        "Driving view is a proposed layout, not a new mode."
+      ]
+    }
+  ],
+  "screens": {
+    "00A": {
+      "title": "Sign in",
+      "svg": "screens/00A.svg",
+      "png": "screens/00A.png"
+    },
+    "00B": {
+      "title": "Journey home",
+      "svg": "screens/00B.svg",
+      "png": "screens/00B.png"
+    },
+    "01A": {
+      "title": "Active convoy navigation",
+      "svg": "screens/01A.svg",
+      "png": "screens/01A.png"
+    },
+    "01B": {
+      "title": "Personal recovery choice",
+      "svg": "screens/01B.svg",
+      "png": "screens/01B.png"
+    },
+    "02A": {
+      "title": "Join room and proximity",
+      "svg": "screens/02A.svg",
+      "png": "screens/02A.png"
+    },
+    "02B": {
+      "title": "Host membership controls",
+      "svg": "screens/02B.svg",
+      "png": "screens/02B.png"
+    },
+    "03A": {
+      "title": "Live convoy map",
+      "svg": "screens/03A.svg",
+      "png": "screens/03A.png"
+    },
+    "03B": {
+      "title": "Last updated member details",
+      "svg": "screens/03B.svg",
+      "png": "screens/03B.png"
+    },
+    "04A": {
+      "title": "Timed vote",
+      "svg": "screens/04A.svg",
+      "png": "screens/04A.png"
+    },
+    "04B": {
+      "title": "Host tie decision",
+      "svg": "screens/04B.svg",
+      "png": "screens/04B.png"
+    },
+    "05A": {
+      "title": "Co-Pilot QR invitation",
+      "svg": "screens/05A.svg",
+      "png": "screens/05A.png"
+    },
+    "05B": {
+      "title": "Driver approval",
+      "svg": "screens/05B.svg",
+      "png": "screens/05B.png"
+    },
+    "06A": {
+      "title": "Shared AI conversation",
+      "svg": "screens/06A.svg",
+      "png": "screens/06A.png"
+    },
+    "06B": {
+      "title": "AI recommendation vote",
+      "svg": "screens/06B.svg",
+      "png": "screens/06B.png"
+    },
+    "07A": {
+      "title": "Member listening choice",
+      "svg": "screens/07A.svg",
+      "png": "screens/07A.png"
+    },
+    "07B": {
+      "title": "Host playlist controls",
+      "svg": "screens/07B.svg",
+      "png": "screens/07B.png"
+    },
+    "08A": {
+      "title": "Group call, joined muted",
+      "svg": "screens/08A.svg",
+      "png": "screens/08A.png"
+    },
+    "08B": {
+      "title": "Host mute restrictions",
+      "svg": "screens/08B.svg",
+      "png": "screens/08B.png"
+    },
+    "09A": {
+      "title": "Activate SOS",
+      "svg": "screens/09A.svg",
+      "png": "screens/09A.png"
+    },
+    "09B": {
+      "title": "Respond to active SOS",
+      "svg": "screens/09B.svg",
+      "png": "screens/09B.png"
+    },
+    "09C": {
+      "title": "Sender resolution controls",
+      "svg": "screens/09C.svg",
+      "png": "screens/09C.png"
+    },
+    "10A": {
+      "title": "Text-first participation",
+      "svg": "screens/10A.svg",
+      "png": "screens/10A.png"
+    },
+    "10B": {
+      "title": "Simplified driver presentation",
+      "svg": "screens/10B.svg",
+      "png": "screens/10B.png"
+    },
+    "01C": {
+      "title": "Solo destination and stop planning",
+      "svg": "screens/01C.svg",
+      "png": "screens/01C.png"
+    },
+    "02C": {
+      "title": "Room setup and entry settings",
+      "svg": "screens/02C.svg",
+      "png": "screens/02C.png"
+    }
+  }
+}

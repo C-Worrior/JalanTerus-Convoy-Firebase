@@ -1,0 +1,82 @@
+jalanTerus / UI CONCEPT STYLE GUIDE
+3 December 2026, Asia/Kuala_Lumpur
+
+FILES
+STYLE-GUIDE.html is a self-contained readable/printable local document.
+It includes inline CSS and the exact chosen Option B Shared Heading tile geometry.
+No remote fonts, scripts, images, libraries or network calls are required.
+The local source-document links are optional references, not rendering dependencies.
+
+NAME AND CHOSEN ARTWORK
+Current owner-approved display spelling: jalanTerus.
+Chosen source: brand/abstract/b-shared-heading-tile-v2.svg.
+Tile: #087A68, corner radius 58 on a 256 square.
+White plane: M148 40 L52 206.28 L128 162.40 Z
+Mint plane: M148 40 L128 162.40 L204 206.28 Z
+The inline guide logo retains these source coordinates and colours exactly.
+
+PROPOSED TOKENS
+primary #087A68; onPrimary #FFFFFF; mintAccent #A9E5D5;
+ink #142E2B; secondary #58706A; canvas #F5F8F6; card #FFFFFF;
+outline #DCE7E1; paleTeal #EAF5F0; danger #B9363E;
+paleDanger #FBECEF; warning #8B5A14; paleWarning #FFF4DA.
+Spacing: 4 / 8 / 12 / 16 / 20 / 24 / 32.
+Radius: card 20; small 12; button 16.
+Android targets: at least 48dp; driver/host actions at least 56dp high.
+Typography roles: 32 / 28 / 24 / 20 / 18 / 16 / 14; native scaling and reflow.
+Android family: system sans, normally Roboto. Offline HTML preview: Segoe UI.
+These are concept proposals, not frozen production tokens.
+
+COMPUTED SRGB CONTRAST PAIRS
+White on primary: 5.26:1.
+Ink on canvas: 13.49:1.
+Secondary on white: 5.33:1.
+White on danger: 5.74:1.
+Warning on paleWarning: 5.38:1.
+Ink on mint: 10.21:1.
+White on ink: 14.43:1.
+Mint on white: 1.41:1; decoration only, never small text/essential icons.
+Outline on white: 1.27:1; decorative separation, not an essential control boundary.
+Calculated from the supplied hex colours using sRGB relative luminance.
+These colour-pair calculations are not a full accessibility compliance claim.
+
+COMPONENTS AND BEHAVIOUR
+Static button, icon-label, badge, text-input, waiting, pending, error and
+light/dark driver examples are included. They do not execute app commands.
+No animation or JavaScript is present. Responsive and print rules are included.
+Dark driver surfaces use ink with white content; primary actions use mint fill
+and ink labels. Mint is not a text token. Feature access and role permissions
+remain the same on light/dark, wide/narrow and large-text layouts.
+
+PRODUCT RULE COVERAGE
+All ten functional groups are covered. The guide preserves the 100m first-join
+rule, room-specific returning membership, separate personal routes, stale states,
+fixed vote eligibility, finite votes, host-only Free Control closure, tied result
+fallback, Applying/Apply Failed distinction, and explicit driver-tap Co-Pilot
+approval. AI recommendations use one normal vote with no automatic initial
+vote. AI text remains and its audio is independent of Walkie-Talkie.
+Only the host controls shared Spotify; member listening uses their own Spotify
+under the integration-gated adopted fallback. No synchronized playback is claimed.
+Walkie-Talkie joins muted; temporary permission never activates a microphone;
+overlapping exceptions end before restrictions return. Request-to-speak remains
+unresolved rather than a confirmed working action. SOS responses/dismissal do
+not resolve; only sender/host authority ends an incident, with extra host
+confirmation. Offline SOS is not shown as sent; notification delivery is not
+guaranteed. Emergency-type examples remain illustrative until approved.
+
+GUIDANCE AND LIMITS
+Read swiftui-pro/SKILL.md plus design/accessibility references. Apply shared
+constants, flexible layouts, descriptive labels, colour-independent states,
+reduced motion and equal feature access as transferable design guidance.
+The app baseline remains native Android Kotlin/Jetpack Compose/Material 3.
+No SwiftUI API implementation, iOS migration, website deployment, Figma
+construction, accessibility certification or provider integration is claimed.
+Concept maps and product data are illustrative, not live provider information.
+Product documents supply facts; current owner messages define this design task.
+
+VALIDATION
+HTML and CSS are inline; the chosen logo is embedded as vector paths.
+Static semantic checks cover document structure, source logo geometry, token
+presence, unique anchor IDs, no scripts/remote resources, and expected sections.
+Final device accessibility, touch target measurements, font scaling and real
+integration behaviour require implementation and device testing.

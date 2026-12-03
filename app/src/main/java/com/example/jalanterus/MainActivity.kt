@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jalanterus.data.fake.FakeClock
 import com.example.jalanterus.data.sos.FakeSosBackend
+import com.example.jalanterus.feature.access.AccessDemoScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapViewModel
 import com.example.jalanterus.feature.demo.DemoLauncherScreen
@@ -57,6 +58,7 @@ class MainActivity : ComponentActivity() {
                             val vm = viewModel { SosViewModel(backend, room, RecordingNavigator(), clock, backend) }
                             SosDemoScreen(vm, StandInRoomControls(room, clock, backend, vm))
                         }
+                        composable("access") { AccessDemoScreen() }
                     }
                 }
             }

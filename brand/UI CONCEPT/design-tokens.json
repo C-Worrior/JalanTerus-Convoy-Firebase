@@ -1,0 +1,43 @@
+{
+  "primary": "#087A68",
+  "onPrimary": "#FFFFFF",
+  "mint": "#A9E5D5",
+  "ink": "#142E2B",
+  "secondary": "#58706A",
+  "canvas": "#F5F8F6",
+  "surface": "#FFFFFF",
+  "outline": "#DCE7E1",
+  "paleTeal": "#EAF5F0",
+  "danger": "#B9363E",
+  "paleDanger": "#FBECEF",
+  "warning": "#8B5A14",
+  "paleWarning": "#FFF4DA",
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32
+  ],
+  "radius": {
+    "card": 20,
+    "small": 12,
+    "button": 16
+  },
+  "touchTargetDp": 48,
+  "driverTouchTargetDp": 56,
+  "typeScale": [
+    32,
+    28,
+    24,
+    20,
+    18,
+    16,
+    14
+  ],
+  "platform": "Android / Jetpack Compose",
+  "previewFont": "Segoe UI",
+  "implementationFont": "Roboto / system sans-serif"
+}

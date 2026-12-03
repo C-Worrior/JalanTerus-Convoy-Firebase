@@ -5,11 +5,13 @@ from PIL import ImageFont
 import math
 
 ROOT=Path(__file__).resolve().parent
+BRAND=ROOT.parent
 PRIMARY='#087A68'; MINT='#A9E5D5'; INK='#142E2B'; MUTED='#58706A'
 BG='#F5F8F6'; CARD='#FFFFFF'; LINE='#DCE7E1'; PALE='#EAF5F0'
 RED='#B9363E'; REDLIGHT='#FBECEF'; AMBER='#8B5A14'; AMBERLIGHT='#FFF4DA'
 FONT='Segoe UI,Arial,sans-serif'
 TEXT_CHECKS=[]
+MAP_COUNTER=0
 
 def rect(x,y,w,h,fill=CARD,r=20,stroke=None):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"'+(f' stroke="{stroke}"' if stroke else '')+'/>'
@@ -123,23 +125,30 @@ def screen(body,dark=False):
     bg='#102B2A' if dark else BG
     return rect(0,0,390,844,bg,0)+status(dark)+body+rect(147,834,96,4,'#9BAFA7' if dark else '#B7C7C1',2)
 def map_art(y=110,h=470,members=False,dark=False):
+    global MAP_COUNTER
+    MAP_COUNTER+=1
+    clip=f'map-area-{MAP_COUNTER}'
     base='#173A34' if dark else '#E8EFE8'; road='#294D44' if dark else '#FFFFFF'
-    p=rect(0,y,390,h,base,0)
+    p=f'<defs><clipPath id="{clip}"><rect y="{y}" width="390" height="{h}"/></clipPath></defs><g clip-path="url(#{clip})">'+rect(0,y,390,h,base,0)
     for xx,yy,ww,hh in [(20,30,86,70),(134,40,75,98),(236,20,130,58),(260,130,96,88),(18,183,95,75),(180,260,125,80),(22,350,80,98)]:
         if yy+hh<h:p+=rect(xx,y+yy,ww,hh,'#21483E' if dark else '#D5E6D2',18)
     for d in [f'M-20 {y+105} L410 {y+105}',f'M-20 {y+225} L410 {y+225}',f'M-20 {y+350} L410 {y+350}',f'M118 {y-20} L118 {y+h+20}',f'M238 {y-20} L238 {y+h+20}',f'M330 {y-20} L330 {y+h+20}',f'M-40 {y+h-30} Q130 {y+140} 420 {y+180}']:
         p+=path(d,road,11)
     p+=path(f'M-40 {y+165} Q90 {y+115} 158 {y+175} T440 {y+280}','#254E52' if dark else '#CAE5E9',18)
     p+=tx(19,y+57,'KAMPUNG BARU',10,'#6B897D' if not dark else '#91A99D',600)+tx(250,y+174,'KLCC PARK',10,'#6B897D' if not dark else '#91A99D',600)
-    p+=path(f'M194 {y+310} L194 {y+225} Q194 {y+200} 222 {y+200} H290 V{y+105}', '#74D8BB' if dark else PRIMARY,7)
+    me=min(310,h-50)
+    bend=min(225,h-90)
+    p+=path(f'M194 {y+me} L194 {y+bend} Q194 {y+bend-25} 222 {y+bend-25} H290 V{y+105}', '#74D8BB' if dark else PRIMARY,7)
     p+=circle(290,y+105,10,CARD)+circle(290,y+105,5,PRIMARY)
-    p+=circle(194,y+310,25,'#FFFFFF')+logo(177,y+293,34,False)
+    p+=circle(194,y+me,25,'#FFFFFF')
     # White arrow on a dark circular field, using the approved folded planes.
-    p+=circle(194,y+310,21,PRIMARY)+logo(177,y+293,34,False)
+    p+=circle(194,y+me,21,PRIMARY)+logo(177,y+me-17,34,False)
     if members:
         for xx,yy,n,c in [(120,200,'F',AMBER),(290,135,'A',PRIMARY),(250,325,'N',PRIMARY)]:
-            if yy+20<h:p+=circle(xx,y+yy,21,CARD)+circle(xx,y+yy,17,c)+tx(xx,y+yy+6,n,15,CARD,700,anchor='middle')
-    return p
+            if yy+20<h:
+                p+=path(f'M{xx-6} {y+yy-20} L{xx} {y+yy-30} L{xx+6} {y+yy-20}',c,0,c)
+                p+=circle(xx,y+yy,21,CARD)+circle(xx,y+yy,17,c)+tx(xx,y+yy+6,n,15,CARD,700,anchor='middle')
+    return p+'</g>'
 def member_row(y,name,sub,tag=None,stale=False):
     p=avatar(34,y+14,name)+tx(88,y+33,name,17,weight=600)+tx(88,y+57,sub,13,MUTED)
     if tag:p+=pill(272,y+18,tag,'amber' if stale else 'teal')
