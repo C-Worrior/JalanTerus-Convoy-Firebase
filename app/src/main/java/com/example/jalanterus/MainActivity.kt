@@ -14,25 +14,28 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jalanterus.data.fake.FakeClock
+import com.example.jalanterus.data.location.FakeLocationSource
+import com.example.jalanterus.data.room.FakeRoomBackend
 import com.example.jalanterus.data.sos.FakeSosBackend
+import com.example.jalanterus.data.vote.FakeVoteBackend
 import com.example.jalanterus.feature.access.AccessDemoScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapScreen
 import com.example.jalanterus.feature.convoy.ConvoyMapViewModel
 import com.example.jalanterus.feature.demo.DemoLauncherScreen
 import com.example.jalanterus.feature.demo.DemoRoomContext
+import com.example.jalanterus.feature.room.RoomDemoScreen
+import com.example.jalanterus.feature.room.RoomViewModel
+import com.example.jalanterus.feature.solo.SoloNavScreen
+import com.example.jalanterus.feature.solo.SoloNavViewModel
 import com.example.jalanterus.feature.sos.SosDemoScreen
 import com.example.jalanterus.feature.sos.SosViewModel
 import com.example.jalanterus.feature.sos.demo.RecordingNavigator
-import com.example.jalanterus.feature.sos.demo.StandInRoomControls
 import com.example.jalanterus.feature.sos.demo.StandInRoomContext
-import com.example.jalanterus.feature.solo.SoloNavScreen
-import com.example.jalanterus.feature.solo.SoloNavViewModel
+import com.example.jalanterus.feature.sos.demo.StandInRoomControls
 import com.example.jalanterus.feature.voice.VoiceDemoScreen
+import com.example.jalanterus.feature.voting.VotingDemoScreen
+import com.example.jalanterus.feature.voting.VotingViewModel
 import com.example.jalanterus.ui.theme.JalanTerusTheme
-import com.example.jalanterus.data.location.FakeLocationSource
-import com.example.jalanterus.data.room.FakeRoomBackend
-import com.example.jalanterus.feature.room.RoomDemoScreen
-import com.example.jalanterus.feature.room.RoomViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,9 +52,7 @@ class MainActivity : ComponentActivity() {
                             SoloNavScreen(viewModel { SoloNavViewModel(app.navigator, app.placeSearch) }, app.navigator)
                         }
                         composable("convoy") {
-                            val vm = viewModel {
-                                ConvoyMapViewModel(app.demoRoom, app.navigator, app.navigator.myLocation, DemoRoomContext.ROOM_ID)
-                            }
+                            val vm = viewModel { ConvoyMapViewModel(app.demoRoom, app.navigator, app.navigator.myLocation, DemoRoomContext.ROOM_ID) }
                             ConvoyMapScreen(vm, app.navigator, app.demoRoom)
                         }
                         composable("voice") { VoiceDemoScreen() } // DANISH draft demo
@@ -69,6 +70,13 @@ class MainActivity : ComponentActivity() {
                             val locationSource = remember { FakeLocationSource(roomBackend, clock) }
                             val vm = viewModel { RoomViewModel(roomBackend, roomBackend) }
                             RoomDemoScreen(vm, roomBackend, locationSource, clock)
+                        }
+                        composable("voting") { // AH SENG draft demo (guide 5.4: one route line)
+                            val clock = remember { FakeClock(startMs = 1_700_000_000_000L) }
+                            val roomBackend = remember { FakeRoomBackend(clock) }
+                            val voteBackend = remember { FakeVoteBackend(roomBackend, clock) }
+                            val vm = viewModel { VotingViewModel(voteBackend, roomBackend, clock.nowMs) }
+                            VotingDemoScreen(vm, roomBackend, voteBackend, clock)
                         }
                     }
                 }
