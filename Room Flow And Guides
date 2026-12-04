@@ -1,0 +1,16 @@
+1. Switch to Signed out → tap Create Room → see AUTH_REQUIRED
+
+2. Switch to host, preset Host (0 m) → tap Create Room → see room code & invite token,
+then tap Copy Code to Join Box and Copy Token to Join Box.
+
+3. Switch to m1, preset 99 m → tap Join by Code → see PENDING. Switch to host → tap Approve.
+
+4. Switch to m2, preset 101 m → tap Join by Code → see TOO_FAR with move-closer text. Test Age 31 s (LOCATION_STALE) and Mock: ON (LOCATION_MOCK).
+
+5. As host, tap Set Entry Mode: LINK_DISABLED → as newcomer, tap Join by Invite Link Token → see LINKS_DISABLED.
+
+6. As m1, tap Leave Room → see DeniedLeft (reads denied). Switch preset to 5 km → tap Rejoin Room → restored without checks.
+
+7. Scroll to Live Locations: tap Publish Own Fix (try Mock: ON first → rejected LOCATION_MOCK, then Mock: OFF → published), tap Pause m2 Updates, then tap Advance +4 s & Auto-Move Active Members 4 times → watch stale label appear.
+
+8. Tap +24 h → Run 24 h Sweep → room ends and deletes all data.
