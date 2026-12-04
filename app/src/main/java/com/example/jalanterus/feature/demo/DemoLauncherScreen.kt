@@ -22,5 +22,6 @@ fun DemoLauncherScreen(open: (route: String) -> Unit, modifier: Modifier = Modif
         LargeActionButton("SOS: Emergency SOS (SOS-01 to SOS-10, draft)", { open("sos") })
         LargeActionButton("Voice, Buttons & Text (UX-01 to UX-04)", { open("access") })
         LargeActionButton("Rooms & Live Locations (ROOM-01 to 12, LOC-01 to 03, draft)", { open("rooms") })
+        LargeActionButton("Voting & Shared Routes (VOTE-01 to 13, draft)", { open("voting") })
     }
 }
