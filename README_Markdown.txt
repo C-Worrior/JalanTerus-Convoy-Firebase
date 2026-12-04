@@ -1,0 +1,29 @@
+## Handoff: AH SENG — Convoy Rooms, Live Locations & Voting (ROOM-01..12, LOC-01..03, VOTE-01..13)
+- Branch / commit / link: `ahseng/Demo` / `5df861c` / https://github.com/aniqmustazar/JalanTerus/tree/ahseng/Demo (pushed: yes; merged: no)
+- Changed files:
+  - Rooms & Live Locations: `data/room/RoomRules.kt`, `data/room/RoomRepository.kt`, `data/room/RoomFixtures.kt`, `data/room/FakeRoomBackend.kt`, `data/location/LocationRepository.kt`, `data/location/FakeLocationSource.kt`, `feature/room/RoomUiState.kt`, `feature/room/RoomViewModel.kt`, `feature/room/RoomDemoScreen.kt`, `feature/room/LocationDemoPanel.kt`
+  - Voting & Shared Routes: `data/vote/Tally.kt`, `data/vote/VoteRepository.kt`, `data/vote/FakeVoteBackend.kt`, `feature/voting/VotingUiState.kt`, `feature/voting/VotingViewModel.kt`, `feature/voting/VotingDemoScreen.kt`
+  - Tests: `data/room/RoomRulesTest.kt`, `data/room/FakeRoomBackendTest.kt`, `data/room/RoomLifecycleDiscoveryTest.kt`, `data/location/LocationFreshnessTest.kt`, `data/vote/TallyTest.kt`, `data/vote/FakeVoteBackendTest.kt`
+  - Shared files: `feature/demo/DemoLauncherScreen.kt`, `MainActivity.kt` (added `rooms` and `voting` draft demo buttons/routes)
+- Demo steps:
+  - **Rooms & Live Locations (`rooms`):** test signed-out `AUTH_REQUIRED`, create room, 99/100/101 m & 30/31 s & mock-fix boundaries, approve / Accept All, disable links (`LINKS_DISABLED`), leave (`DeniedLeft`) & rejoin from 5 km, publish/auto-move locations & stale labels, and 24 h inactivity sweep.
+  - **Voting & Shared Routes (`voting`):** host sets initial route v1, propose changes (Timed/Free, 14–121 s), `ROUND_BUSY`, frozen list & newcomer `NOT_ELIGIBLE`, `VOTE_FINAL`, Free Control host early close, 3-2-3 tally, tie + 2 min expiry to `KEPT`, `APPLY_FAILED` + host retry / `ROUTE_OBSOLETE`, and AI recommendation (0 automatic votes).
+- Shared contracts:
+  - `RoomContext` implemented by `FakeRoomBackend` (replaces `DemoRoomContext` / `StandInRoomContext` at merge).
+  - `VotingGateway` implemented by `FakeVoteBackend` (`submitAiRecommendation` opens with 0 votes per AI-07 and is idempotent per AI-05).
+  - `core/model/SharedContracts.kt` unchanged (byte-identical).
+- Verification:
+  - `sh ./gradlew testDebugUnitTest --tests "com.example.jalanterus.data.room.*" --tests "com.example.jalanterus.data.location.*" --rerun-tasks` → `BUILD SUCCESSFUL in 33s`
+  - `sh ./gradlew testDebugUnitTest --tests "com.example.jalanterus.data.vote.*" --rerun-tasks` → `BUILD SUCCESSFUL in 44s`
+  - `sh ./gradlew testDebugUnitTest assembleDebug` → `BUILD SUCCESSFUL in 29s`
+  - Manual check: installed debug APK on Android device and verified the voting demo launches and runs.
+- Known limitations: LOCAL SIMULATION ONLY (no Firebase Auth, RTDB Security Rules, Cloud Functions, Cloud Tasks, Routes API, or real GPS foreground service).
+- Open decisions (`TODO(<ID>)` in code): `C-02`, `DR-01`, `DR-02`, `DR-05`, `DR-09`, `DR-10`, `U-01`, `U-02`, `U-03`, `U-06`, `U-07`, `U-10`, `U-12`, `U-13`, `U-14`, `U-16`, `U-19`, `U-20`, `U-25`, `U-26`, `U-27`, `U-28`, plus automatic route-apply retry count/backoff (`TBD`).
+- Dependencies: Built on ANIQ's shared app shell (`MainActivity`, `DemoLauncherScreen`, `LargeActionButton`, `FakeClock`, `SharedContracts.kt`).
+- Remaining integration: TypeScript Cloud Functions (`rooms.ts`, `voting.ts`, `lib/geo.ts`, `lib/tally.ts`), RTDB Security Rules + emulator tests, Cloud Scheduler 24 h sweep, `TripLocationService` (location foreground service + manifest permissions), and feasibility spikes `S1` (Routes API / Navigation SDK markers) and `S5` (Cloud Tasks finalizer/expiry).
+- For ANIQ (final UI):
+  - UiState classes: `RoomUiState` (plus `MemberMarkerState` from `LocationRepository`), `VotingUiState` (wraps `RoundDetail` / `RoundSummary`).
+  - ViewModel actions: `RoomViewModel` (`createRoom`, `discoverNearbyRooms`, `joinByDiscovery`, `joinByCode`, `joinByInviteToken`, `approveJoin`, `acceptAll`, `updateEntryMode`, `leaveRoom`, `rejoinRoom`, `endRoom`, `selectRoom`) and `VotingViewModel` (`setInitialRoute`, `proposeChange`, `submitAiRecommendation`, `castVote`, `endVote`, `resolveInconclusiveVote`, `retryRouteApply`, `setRoomId`).
+  - Reason codes surfaced in `lastRejectionReason`: `AUTH_REQUIRED`, `NOT_HOST`, `NOT_ACTIVE_MEMBER`, `NOT_VERIFIED`, `NOT_ELIGIBLE`, `ROOM_NOT_FOUND`, `LINKS_DISABLED`, `INVALID_FIX`, `LOCATION_MOCK`, `LOCATION_STALE`, `LOCATION_INACCURATE`, `HOST_LOCATION_UNAVAILABLE`, `TOO_FAR`, `ROUTE_NOT_SET`, `ROUTE_ALREADY_SET`, `ROUND_BUSY`, `ROUND_CLOSED`, `ROUND_NOT_FOUND`, `VOTE_FINAL`, `INVALID_DURATION`, `INVALID_MODE`, `INVALID_CHANGE`, `PLACE_UNRESOLVED`, `NOT_AWAITING_HOST`, `ROUTE_OBSOLETE`, `PROVIDER_UNAVAILABLE`.
+  - Draft screens to replace: `RoomDemoScreen.kt`, `LocationDemoPanel.kt`, `VotingDemoScreen.kt`.
+  - States needing dedicated visuals: pending command (`Sending vote…` separate from confirmed state), `Closing…`, `Awaiting Host` tie-break banner + 2-min countdown, `Apply Failed` banner with host `Retry`, `Host offline`, `DeniedLeft` rejoin prompt, and stale/offline member markers (readable text, not colour alone).
