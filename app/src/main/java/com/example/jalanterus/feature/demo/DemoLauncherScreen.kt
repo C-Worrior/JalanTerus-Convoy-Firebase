@@ -23,5 +23,7 @@ fun DemoLauncherScreen(open: (route: String) -> Unit, modifier: Modifier = Modif
         LargeActionButton("Voice, Buttons & Text (UX-01 to UX-04)", { open("access") })
         LargeActionButton("Rooms & Live Locations (ROOM-01 to 12, LOC-01 to 03, draft)", { open("rooms") })
         LargeActionButton("Voting & Shared Routes (VOTE-01 to 13, draft)", { open("voting") })
+
+	LargeActionButton("Rooms: Live Firebase Emulator", { open("rooms-firebase") })
     }
 }

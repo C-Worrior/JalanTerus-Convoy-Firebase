@@ -37,6 +37,10 @@ import com.example.jalanterus.feature.voting.VotingDemoScreen
 import com.example.jalanterus.feature.voting.VotingViewModel
 import com.example.jalanterus.ui.theme.JalanTerusTheme
 
+import com.example.jalanterus.data.firebase.FirebaseLocationRepository
+import com.example.jalanterus.data.firebase.FirebaseRoomRepository
+import com.example.jalanterus.feature.room.FirebaseRoomDemoScreen
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,6 +75,13 @@ class MainActivity : ComponentActivity() {
                             val vm = viewModel { RoomViewModel(roomBackend, roomBackend) }
                             RoomDemoScreen(vm, roomBackend, locationSource, clock)
                         }
+			composable("rooms-firebase") { //Firebase Room - Ah Seng
+				val roomRepo = remember { FirebaseRoomRepository() }
+    				val locationRepo = remember { FirebaseLocationRepository() }
+    				val vm = viewModel { RoomViewModel(roomRepo, roomRepo) }
+    				FirebaseRoomDemoScreen(vm, locationRepo)
+			}
+
                         composable("voting") { // AH SENG draft demo (guide 5.4: one route line)
                             val clock = remember { FakeClock(startMs = 1_700_000_000_000L) }
                             val roomBackend = remember { FakeRoomBackend(clock) }
