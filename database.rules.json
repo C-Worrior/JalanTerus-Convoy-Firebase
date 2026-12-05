@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "userRooms": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+
+    "rooms": {
+      "$roomId": {
+        "meta": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          ".write": false
+        },
+
+        "participants": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          ".write": false
+        },
+
+        "route": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          ".write": false
+        },
+
+        "voting": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          ".write": false
+        },
+
+        "joinRequests": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('meta').child('hostUid').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": false
+          }
+        },
+
+        "locations": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+            ".validate": "newData.hasChildren(['lat', 'lng', 'accuracyM', 'tsMs', 'isMock']) && newData.child('isMock').val() === false && newData.child('lat').isNumber() && newData.child('lat').val() >= -90 && newData.child('lat').val() <= 90 && newData.child('lng').isNumber() && newData.child('lng').val() >= -180 && newData.child('lng').val() <= 180 && newData.child('accuracyM').isNumber() && newData.child('accuracyM').val() >= 0 && newData.child('tsMs').val() === now"
+          }
+        },
+
+        "presence": {
+          ".read": "auth != null && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($roomId).child('meta').child('status').val() === 'ACTIVE' && root.child('rooms').child($roomId).child('participants').child(auth.uid).child('participation').val() === 'ACTIVE'",
+            ".validate": "newData.hasChildren(['state', 'lastChangedMs']) && (newData.child('state').val() === 'CONNECTED' || newData.child('state').val() === 'DISCONNECTED') && newData.child('lastChangedMs').val() === now"
+          }
+        }
+      }
+    }
+  }
+}

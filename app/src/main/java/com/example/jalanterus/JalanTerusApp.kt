@@ -5,6 +5,7 @@ import com.example.jalanterus.core.navigation.GoogleNavigator
 import com.example.jalanterus.data.place.GooglePlaceSearch
 import com.example.jalanterus.feature.demo.DemoRoomContext
 import com.google.android.libraries.places.api.Places
+import com.example.jalanterus.data.firebase.FirebaseEmulators
 
 /** App-wide singletons (no DI framework, Stack §4). Firebase init is added here later. */
 class JalanTerusApp : Application() {
@@ -16,6 +17,9 @@ class JalanTerusApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+	if (BuildConfig.DEBUG) {
+            FirebaseEmulators.connectIfNeeded()
+        }
         if (BuildConfig.MAPS_API_KEY.isNotBlank()) {
             Places.initializeWithNewPlacesApiEnabled(this, BuildConfig.MAPS_API_KEY)
         }

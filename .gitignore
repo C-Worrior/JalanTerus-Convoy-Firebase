@@ -13,3 +13,10 @@ captures/
 .cxx/
 .DS_Store
 app/google-services.json
+
+# Firebase Emulator & CLI
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+database-debug.log
